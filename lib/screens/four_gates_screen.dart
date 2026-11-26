@@ -115,7 +115,9 @@ class _FourGatesScreenState extends State<FourGatesScreen> {
 
   late final FourGatesVault _vault = widget.vault ?? FourGatesVault();
   late final LogLedgerEntryFn _logLedgerEntry =
-      widget.logLedgerEntry ?? AegisLogService.logLedgerEntry;
+      widget.logLedgerEntry ??
+          ({required String type, required String content}) =>
+              AegisLogService.logLedgerEntry(type: type, content: content);
   late final RecordPendingRetestFn _recordPendingRetest =
       widget.recordPendingRetest ?? _defaultRecordPendingRetest;
   late final LoadDueRetestsFn _loadDueRetests =

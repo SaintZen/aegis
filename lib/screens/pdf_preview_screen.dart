@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:anxiety_anchor/services/clinical_log_service.dart';
 import 'package:anxiety_anchor/services/journal_export_service.dart';
+import 'package:anxiety_anchor/services/pdf_temp.dart';
 import 'package:anxiety_anchor/models/journal_entry.dart';
 
 class PDFPreviewScreen extends StatefulWidget {
@@ -298,8 +301,9 @@ class _PDFPreviewScreenState extends State<PDFPreviewScreen> {
 
   Future<void> _handleExport(BuildContext context) async {
     setState(() => _isGenerating = true);
+    File? file;
     try {
-      final file = await JournalExportService.exportToDoctor(
+      file = await JournalExportService.exportToDoctor(
         widget.entries,
         patientNote: _notesController.text,
       );
@@ -309,6 +313,7 @@ class _PDFPreviewScreenState extends State<PDFPreviewScreen> {
         text: 'My Protocol Report',
       );
     } finally {
+      await purgePrivatePdf(file);
       if (mounted) {
         setState(() => _isGenerating = false);
       }

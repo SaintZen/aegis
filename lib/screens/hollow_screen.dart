@@ -20,7 +20,6 @@ class HollowScreen extends StatefulWidget {
 
 class _HollowScreenState extends State<HollowScreen>
     with TickerProviderStateMixin {
-  static const String _hollowLedgerTag = 'Hollow / 7th Sense Input';
   static const Color _indigo = Color(0xFF4B0082);
   static const Color _wellTop = Colors.black;
   static const Color _wellBottom = Color(0xFF001220);
@@ -194,9 +193,9 @@ class _HollowScreenState extends State<HollowScreen>
     }
     final text = _textController.text.trim();
     if (text.isNotEmpty) {
-      await AegisLogService.logLedgerEntry(
-        type: _hollowLedgerTag,
+      await AegisLogService.logHollowEntry(
         content: text,
+        state: _modeLabel,
       );
     }
   }
@@ -210,9 +209,9 @@ class _HollowScreenState extends State<HollowScreen>
     });
     await Future<void>.delayed(const Duration(milliseconds: 300));
     if (!mounted) return;
-    await AegisLogService.logLedgerEntry(
-      type: _hollowLedgerTag,
+    await AegisLogService.logHollowEntry(
       content: text,
+      state: _modeLabel,
     );
     if (!mounted) return;
     _textController.clear();
@@ -268,6 +267,13 @@ class _HollowScreenState extends State<HollowScreen>
       default:
         return _HollowMode.unknown;
     }
+  }
+
+  String get _modeLabel {
+    for (final reason in _reasons) {
+      if (reason.mode == _mode) return reason.label;
+    }
+    return 'Unknown';
   }
 
   String _movementDefinition() {

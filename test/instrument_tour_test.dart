@@ -82,6 +82,15 @@ void main() {
     );
   });
 
+  test('copy lock: THE LOG names local timestamps and the 30-day window', () {
+    final log = InstrumentTourCopy.stations.firstWhere((s) => s.id == 'pdf_log');
+    expect(log.name, 'THE LOG');
+    expect(log.body.toLowerCase(), contains('timestamp'));
+    expect(log.body.toLowerCase(), contains('thirty-day'));
+    expect(log.body.toLowerCase(), contains('contemporaneous personal log'));
+    expect(log.body.toLowerCase(), contains('unarguable'));
+  });
+
   test('copy lock: Hollow is additive and Void is the only redact path', () {
     final hollow =
         InstrumentTourCopy.stations.firstWhere((s) => s.id == 'hollow');
@@ -107,7 +116,7 @@ void main() {
     expect(find.text(InstrumentTourCopy.title), findsOneWidget);
     expect(find.text(InstrumentTourCopy.preambleLine1), findsOneWidget);
     expect(find.text(InstrumentTourCopy.preambleLine2), findsOneWidget);
-    expect(find.text('STATION 01 / 07'), findsOneWidget);
+    expect(find.text('STATION 01 / 08'), findsOneWidget);
     expect(find.text('BRIDGE'), findsOneWidget);
     expect(find.text('KILL SWITCH'), findsNothing);
     expect(find.textContaining('SCRAM'), findsOneWidget);
@@ -133,7 +142,7 @@ void main() {
 
     expect(find.text(InstrumentTourCopy.stations.last.name), findsOneWidget);
     expect(find.text('SCRAM'), findsOneWidget);
-    expect(find.text('STATION 07 / 07'), findsOneWidget);
+    expect(find.text('STATION 08 / 08'), findsOneWidget);
     expect(find.text('KILL SWITCH'), findsNothing);
     expect(find.text(InstrumentTourCopy.enterLabel), findsOneWidget);
     expect(find.text(InstrumentTourCopy.nextLabel), findsNothing);

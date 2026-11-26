@@ -21,3 +21,11 @@ bool aegisImportedTrackLoops() => false;
 bool aegisBedLoopsWhileOnSurface({required bool operatorOnSurface}) {
   return operatorOnSurface;
 }
+
+/// Incoming call, alarm, or other focus theft. Begin = drop playback.
+bool aegisAudioFocusInterruptionSilencesPlayback({required bool began}) {
+  return began;
+}
+
+/// Bluetooth disconnect / headset unplug (ACTION_AUDIO_BECOMING_NOISY).
+bool aegisBecomingNoisySilencesPlayback() => true;

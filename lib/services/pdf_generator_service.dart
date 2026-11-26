@@ -7,59 +7,108 @@ import 'package:anxiety_anchor/models/vault_model.dart';
 import 'package:anxiety_anchor/scripts/kinetic_scripts.dart';
 import 'package:anxiety_anchor/services/aegis_log_service.dart';
 import 'package:anxiety_anchor/services/pending_retest_store.dart';
+import 'package:anxiety_anchor/services/personal_log_summary.dart';
 import 'package:anxiety_anchor/services/vault_service.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
-/// Generates a Technical Audit Log PDF.
+/// Generates a contemporaneous personal log PDF.
 /// Data sources for this export only: [VaultService] (vault row) + [AegisLogService] (ledger/audit rows).
 /// Support Resources / advocacy link taps are not written to the Aegis log and do not appear here.
 /// Data: WorryVault (VaultService) + Aegis log entries.
 /// CRUCIAL: Hollow is ADDITIVE (gives shape to feeling) — preserve full Signal Input. NEVER redact.
 /// Void is SUBTRACTIVE (shreds thought) — show [REDACTED/PURGED], status CLEAR.
-/// Aesthetic: Technical Ledger — monospace, tables, timestamps. No clinical jargon.
+/// Aesthetic: Technical Ledger — monospace, tables, timestamps. Not a clinical instrument.
 class PdfGeneratorService {
   static const int _signalMaxLength = 80;
 
-  /// Export audit log as PDF. Technical Ledger style.
+  static const String reportTitle = 'CONTEMPORANEOUS PERSONAL LOG';
+
+  static const String reportSubtitle =
+      'Local timestamps. Device-only. Not a clinical instrument.';
+
+  /// Export the personal log. Bytes stay in memory — no Downloads residue.
   /// Hollow: full Signal Input (additive). Void: [REDACTED/PURGED], CLEAR (subtractive).
   static Future<void> exportAuditLog() async {
     final data = await _buildAuditPdfDataWithPlaceholder();
     final pdfBytes = await _buildPdf(data);
     final fileName =
-        'Technical_Audit_Log_${DateFormat('yyyyMMdd_HHmmss_SSS').format(DateTime.now())}.pdf';
+        'Contemporaneous_Personal_Log_${DateFormat('yyyyMMdd_HHmmss_SSS').format(DateTime.now())}.pdf';
     await Printing.layoutPdf(
       onLayout: (format) async => Uint8List.fromList(pdfBytes),
       name: fileName,
     );
   }
 
-  /// Generate and save the Technical Audit Log PDF.
-  /// Always returns a file; generates placeholder when no data.
+  /// Generate the personal log. Print preview uses in-memory bytes.
+  /// Does not leave an unencrypted file in cache, Downloads, or external storage.
   static Future<File?> generateTechnicalAuditLog({
     bool showPrintPreview = false,
   }) async {
     final data = await _buildAuditPdfDataWithPlaceholder();
-
     final pdfBytes = await _buildPdf(data);
-    final directory = await getTemporaryDirectory();
     final fileName =
-        'Technical_Audit_Log_${DateFormat('yyyyMMdd_HHmmss_SSS').format(DateTime.now())}.pdf';
-    final file = File('${directory.path}/$fileName');
-    await file.writeAsBytes(pdfBytes, flush: true);
-
+        'Contemporaneous_Personal_Log_${DateFormat('yyyyMMdd_HHmmss_SSS').format(DateTime.now())}.pdf';
     if (showPrintPreview) {
       await Printing.layoutPdf(
         onLayout: (format) async => Uint8List.fromList(pdfBytes),
         name: fileName,
       );
     }
+    return null;
+  }
 
-    return file;
+  /// Stress / unit seam. Builds the personal log from Hollow rows only.
+  @visibleForTesting
+  static Future<Uint8List> debugBuildHollowStressPdf({
+    required List<DateTime> timestamps,
+    required List<String> contents,
+    required List<String> states,
+    DateTime? now,
+  }) async {
+    assert(timestamps.length == contents.length);
+    assert(timestamps.length == states.length);
+    final hollow = <_HollowPdfEntry>[
+      for (var i = 0; i < timestamps.length; i++)
+        _HollowPdfEntry(
+          timestamp: timestamps[i],
+          content: contents[i],
+          state: PersonalLogSummary.normalizeState(states[i]),
+        ),
+    ];
+    final data = _AuditPdfData(
+      hollowEntries: hollow,
+      vaultEntries: const [],
+      fourGatesEntries: const [],
+      auditRows: [
+        _AuditRow(
+          timestamp: now ?? DateTime.now(),
+          protocol: '—',
+          signalText:
+              'No additional audit rows (see THE HOLLOW / THE VAULT / FOUR GATES sections).',
+          isVoid: false,
+          status: '—',
+        ),
+      ],
+    );
+    return Uint8List.fromList(await _buildPdf(data));
+  }
+
+  @visibleForTesting
+  static PersonalLogWindow debugSummarizeHollow({
+    required List<DateTime> timestamps,
+    required List<String> states,
+    required DateTime now,
+  }) {
+    return PersonalLogSummary.compute(
+      now: now,
+      eventTimes: timestamps,
+      hollowTimes: timestamps,
+      hollowStatesForEvents: states,
+    );
   }
 
   /// Canonical Aegis-log `type` value for Four Gates runs.
@@ -126,6 +175,7 @@ class PdfGeneratorService {
         hollowEntries.add(_HollowPdfEntry(
           timestamp: e.timestamp,
           content: e.signalInput ?? '',
+          state: PersonalLogSummary.normalizeState(e.hollowState),
         ));
         continue;
       }
@@ -284,6 +334,7 @@ class PdfGeneratorService {
 
     doc.addPage(
       pw.MultiPage(
+        maxPages: 1000,
         pageTheme: pw.PageTheme(
           margin: const pw.EdgeInsets.all(32),
           theme: pw.ThemeData.withFont(
@@ -293,8 +344,12 @@ class PdfGeneratorService {
         ),
         build: (context) => [
           _buildHeader(monoFont),
-          pw.SizedBox(height: 24),
-          _buildHollowSection(data.hollowEntries, monoFont),
+          pw.SizedBox(height: 10),
+          _buildLegend(monoFont),
+          pw.SizedBox(height: 12),
+          _buildThirtyDaySummary(data, monoFont),
+          pw.SizedBox(height: 20),
+          ..._buildHollowSection(data.hollowEntries, monoFont),
           pw.SizedBox(height: 20),
           _buildVaultSection(data.vaultEntries, monoFont),
           pw.SizedBox(height: 20),
@@ -333,58 +388,84 @@ class PdfGeneratorService {
   }
 
   /// PDF_SECTION: THE HOLLOW — each ENTRY: TIMESTAMP (ISO8601), CONTENT (full, additive).
-  static pw.Widget _buildHollowSection(
+  /// Chunked so MultiPage can break between tables (a single 500-row
+  /// Table cannot paginate and trips TooManyPagesException).
+  static const int _hollowRowsPerChunk = 12;
+
+  static List<pw.Widget> _buildHollowSection(
     List<_HollowPdfEntry> entries,
     pw.Font monoFont,
   ) {
-    return pw.Column(
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      children: [
-        pw.Text(
-          'THE HOLLOW',
-          style: pw.TextStyle(
-            fontSize: 11,
-            fontWeight: pw.FontWeight.bold,
-            color: PdfColors.black,
-            font: monoFont,
-          ),
+    final widgets = <pw.Widget>[
+      pw.Text(
+        'THE HOLLOW',
+        style: pw.TextStyle(
+          fontSize: 11,
+          fontWeight: pw.FontWeight.bold,
+          color: PdfColors.black,
+          font: monoFont,
         ),
-        pw.SizedBox(height: 8),
-        pw.Table(
-          border: pw.TableBorder.all(color: PdfColors.black, width: 1),
-          columnWidths: const {
-            0: pw.FlexColumnWidth(1.35),
-            1: pw.FlexColumnWidth(3.15),
-          },
+      ),
+      pw.SizedBox(height: 8),
+    ];
+    if (entries.isEmpty) {
+      widgets.add(_hollowChunkTable(const [], monoFont, empty: true));
+      return widgets;
+    }
+    for (var i = 0; i < entries.length; i += _hollowRowsPerChunk) {
+      final end = i + _hollowRowsPerChunk > entries.length
+          ? entries.length
+          : i + _hollowRowsPerChunk;
+      widgets.add(_hollowChunkTable(entries.sublist(i, end), monoFont));
+      if (end < entries.length) {
+        widgets.add(pw.SizedBox(height: 6));
+      }
+    }
+    return widgets;
+  }
+
+  static pw.Table _hollowChunkTable(
+    List<_HollowPdfEntry> entries,
+    pw.Font monoFont, {
+    bool empty = false,
+  }) {
+    return pw.Table(
+      border: pw.TableBorder.all(color: PdfColors.black, width: 1),
+      columnWidths: const {
+        0: pw.FlexColumnWidth(1.35),
+        1: pw.FlexColumnWidth(0.85),
+        2: pw.FlexColumnWidth(2.8),
+      },
+      children: [
+        pw.TableRow(
+          decoration: const pw.BoxDecoration(color: PdfColors.grey200),
           children: [
-            pw.TableRow(
-              decoration: const pw.BoxDecoration(color: PdfColors.grey200),
-              children: [
-                _headerCell('TIMESTAMP', monoFont),
-                _headerCell('CONTENT', monoFont),
-              ],
-            ),
-            if (entries.isEmpty)
-              pw.TableRow(
-                children: [
-                  _bodyCell('—', monoFont),
-                  _bodyCell('No entries recorded', monoFont),
-                ],
-              )
-            else
-              ...entries.map(
-                (e) => pw.TableRow(
-                  children: [
-                    _bodyCell(e.timestamp.toIso8601String(), monoFont),
-                    _bodyCell(
-                      e.content.isEmpty ? '—' : e.content,
-                      monoFont,
-                    ),
-                  ],
-                ),
-              ),
+            _headerCell('TIMESTAMP', monoFont),
+            _headerCell('STATE', monoFont),
+            _headerCell('CONTENT', monoFont),
           ],
         ),
+        if (empty)
+          pw.TableRow(
+            children: [
+              _bodyCell('-', monoFont),
+              _bodyCell('-', monoFont),
+              _bodyCell('No entries recorded', monoFont),
+            ],
+          )
+        else
+          ...entries.map(
+            (e) => pw.TableRow(
+              children: [
+                _bodyCell(e.timestamp.toIso8601String(), monoFont),
+                _bodyCell(e.state, monoFont),
+                _bodyCell(
+                  e.content.isEmpty ? '-' : e.content,
+                  monoFont,
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -1332,6 +1413,84 @@ class PdfGeneratorService {
         .toList(growable: false);
   }
 
+  static pw.Widget _buildLegend(pw.Font monoFont) {
+    return pw.Text(
+      PersonalLogSummary.legendLine,
+      style: pw.TextStyle(
+        fontSize: 8,
+        color: PdfColors.grey800,
+        font: monoFont,
+        lineSpacing: 2,
+      ),
+    );
+  }
+
+  static pw.Widget _buildThirtyDaySummary(
+    _AuditPdfData data,
+    pw.Font monoFont, {
+    DateTime? now,
+  }) {
+    final window = _summarize(data, now: now ?? DateTime.now());
+    final stateLine = PersonalLogSummary.hollowStates
+        .map((label) => '$label ${window.stateCounts[label] ?? 0}')
+        .join('  |  ');
+    return pw.Container(
+      width: double.infinity,
+      padding: const pw.EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      decoration: pw.BoxDecoration(
+        border: pw.Border.all(color: PdfColors.black, width: 1),
+      ),
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Text(
+            '30-DAY WINDOW — DETERMINISTIC SUMMARY',
+            style: pw.TextStyle(
+              fontSize: 9,
+              fontWeight: pw.FontWeight.bold,
+              color: PdfColors.black,
+              font: monoFont,
+            ),
+          ),
+          pw.SizedBox(height: 6),
+          pw.Text(
+            'Total events: ${window.totalEvents}    '
+            'Peak day: ${window.peakDayLabel}    '
+            'Peak hour: ${window.peakHourLabel}',
+            style: pw.TextStyle(
+              fontSize: 8,
+              color: PdfColors.black,
+              font: monoFont,
+            ),
+          ),
+          pw.SizedBox(height: 4),
+          pw.Text(
+            'Hollow states: $stateLine',
+            style: pw.TextStyle(
+              fontSize: 8,
+              color: PdfColors.black,
+              font: monoFont,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static PersonalLogWindow _summarize(_AuditPdfData data, {required DateTime now}) {
+    return PersonalLogSummary.compute(
+      now: now,
+      eventTimes: [
+        ...data.hollowEntries.map((e) => e.timestamp),
+        ...data.vaultEntries.map((e) => e.timestamp),
+        ...data.fourGatesEntries.map((e) => e.timestamp),
+        ...data.auditRows.map((e) => e.timestamp),
+      ],
+      hollowTimes: data.hollowEntries.map((e) => e.timestamp).toList(),
+      hollowStatesForEvents: data.hollowEntries.map((e) => e.state).toList(),
+    );
+  }
+
   static pw.Widget _buildHeader(pw.Font monoFont) {
     return pw.Container(
       width: double.infinity,
@@ -1343,7 +1502,7 @@ class PdfGeneratorService {
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Text(
-            'TECHNICAL AUDIT LOG',
+            reportTitle,
             style: pw.TextStyle(
               fontSize: 12,
               fontWeight: pw.FontWeight.bold,
@@ -1353,7 +1512,16 @@ class PdfGeneratorService {
           ),
           pw.SizedBox(height: 4),
           pw.Text(
-            'Data Source: WorryVault Local Storage',
+            reportSubtitle,
+            style: pw.TextStyle(
+              fontSize: 9,
+              color: PdfColors.black,
+              font: monoFont,
+            ),
+          ),
+          pw.SizedBox(height: 2),
+          pw.Text(
+            'Data Source: local device storage',
             style: pw.TextStyle(
               fontSize: 9,
               color: PdfColors.black,
@@ -1425,11 +1593,15 @@ class PdfGeneratorService {
     );
   }
 
+  static String _pdfSafe(String text) {
+    return text.replaceAll('—', '-').replaceAll('–', '-');
+  }
+
   static pw.Widget _bodyCell(String text, pw.Font monoFont) {
     return pw.Container(
       padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       child: pw.Text(
-        text,
+        _pdfSafe(text),
         style: pw.TextStyle(
           fontSize: 9,
           color: PdfColors.black,
@@ -1441,10 +1613,15 @@ class PdfGeneratorService {
 }
 
 class _HollowPdfEntry {
-  const _HollowPdfEntry({required this.timestamp, required this.content});
+  const _HollowPdfEntry({
+    required this.timestamp,
+    required this.content,
+    this.state = 'Unknown',
+  });
 
   final DateTime timestamp;
   final String content;
+  final String state;
 }
 
 class _VaultPdfEntry {

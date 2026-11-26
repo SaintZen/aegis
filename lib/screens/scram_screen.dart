@@ -56,7 +56,9 @@ class _ScramScreenState extends State<ScramScreen> {
   }
 
   Future<void> _log(String content) async {
-    final log = widget.logLedgerEntry ?? AegisLogService.logLedgerEntry;
+    final log = widget.logLedgerEntry ??
+        ({required String type, required String content}) =>
+            AegisLogService.logLedgerEntry(type: type, content: content);
     await log(
       type: ScramScreen.ledgerType,
       content: content,

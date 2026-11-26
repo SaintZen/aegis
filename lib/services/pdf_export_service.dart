@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -32,20 +31,15 @@ class PDFExportService {
 
     final reportId = _generateReportId();
     final pdfBytes = await _buildPdf(entries, reportId: reportId);
-    final directory = await getTemporaryDirectory();
     final fileName =
         'AEGIS_Audit_${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf';
-    final file = File('${directory.path}/$fileName');
-    await file.writeAsBytes(pdfBytes, flush: true);
-
     if (showPrintPreview) {
       await Printing.layoutPdf(
         onLayout: (format) async => Uint8List.fromList(pdfBytes),
         name: fileName,
       );
     }
-
-    return file;
+    return null;
   }
 
   static Future<List<int>> _buildPdf(
@@ -160,7 +154,7 @@ class PDFExportService {
         color: PdfColors.white,
       ),
       child: pw.Text(
-        'INTERNAL DOCUMENT: AEGIS STABILITY AUDIT REPORT  ID: $reportId  SYSTEM STATUS: ACTIVE',
+        'CONTEMPORANEOUS PERSONAL LOG  ID: $reportId  LOCAL DEVICE ONLY',
         style: pw.TextStyle(
           fontSize: 10,
           fontWeight: pw.FontWeight.bold,

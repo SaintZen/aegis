@@ -1,3 +1,4 @@
+import 'package:anxiety_anchor/audio/audio_halt.dart';
 import 'package:anxiety_anchor/screens/island_screen.dart';
 import 'package:anxiety_anchor/scripts/kinetic_scripts.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,18 @@ void main() {
     expect(islandLifecycleSilencesAudio(AppLifecycleState.hidden), isTrue);
     expect(islandLifecycleSilencesAudio(AppLifecycleState.paused), isTrue);
     expect(islandLifecycleSilencesAudio(AppLifecycleState.detached), isTrue);
+  });
+
+  test('audio focus theft and becoming-noisy drop Vista playback', () {
+    expect(
+      aegisAudioFocusInterruptionSilencesPlayback(began: true),
+      isTrue,
+    );
+    expect(
+      aegisAudioFocusInterruptionSilencesPlayback(began: false),
+      isFalse,
+    );
+    expect(aegisBecomingNoisySilencesPlayback(), isTrue);
   });
 
   testWidgets('Kinetic Active launches the four Menu sequences', (tester) async {
@@ -57,8 +70,11 @@ void main() {
     expect(find.text('STALL'), findsOneWidget);
     expect(find.text('HEADPHONES'), findsOneWidget);
     expect(find.text('SINK'), findsOneWidget);
+    expect(find.text('ON-DEVICE'), findsOneWidget);
+    expect(find.text('HANDS-FREE / TRANSIT'), findsOneWidget);
+    expect(find.text('FIELD'), findsNothing);
     expect(
-      find.text('Phone on the thigh. Read the card. Hands off the wheel.'),
+      find.text('Phone on the thigh. Card is the drill. Hands stay off the device.'),
       findsOneWidget,
     );
 
@@ -209,6 +225,48 @@ void main() {
       }),
       findsNWidgets(3),
     );
+  });
+
+  testWidgets('Pulse leaves zero residual Kinetic UI after lifecycle halt',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('vibration'),
+      (call) async {
+        if (call.method == 'hasVibrator') return true;
+        return null;
+      },
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: IslandScreen(),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.text('KINETIC'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('The Pulse'));
+    await tester.tap(find.text('The Pulse'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80));
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+
+    expect(find.byKey(const Key('kinetic_swap')), findsNothing);
+    expect(find.text('The Pulse'), findsOneWidget);
+    expect(find.text('ON-DEVICE'), findsOneWidget);
+    expect(find.text('HANDS-FREE / TRANSIT'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Island lifecycle pause does not throw', (tester) async {

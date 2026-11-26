@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
+import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:vibration/vibration.dart';
 
@@ -88,6 +89,8 @@ class _IslandScreenState extends State<IslandScreen>
   bool _pulseMatched = false;
   late final AnimationController _pulseVisualController;
   late final Animation<double> _pulseVisualAnimation;
+  StreamSubscription<AudioInterruptionEvent>? _audioInterruptSub;
+  StreamSubscription<void>? _noisySub;
   final Map<String, double> _playbackOffsets = const {
     'vision': -150,
     'feet': -150,
@@ -105,6 +108,7 @@ class _IslandScreenState extends State<IslandScreen>
       _lastPortraitMode = _IslandMode.voice;
     }
     WidgetsBinding.instance.addObserver(this);
+    unawaited(_wireAudioFocus());
     _vistaPageController = PageController(initialPage: _selectedVistaIndex);
     _vistaAudio.setVolume(0.0);
     _vistaAudio.stop();
@@ -125,6 +129,9 @@ class _IslandScreenState extends State<IslandScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _sessionHalted = true;
+    unawaited(_audioInterruptSub?.cancel());
+    unawaited(_noisySub?.cancel());
+    _restoreSystemUi();
     _shakeHapticTimer?.cancel();
     _isometricRampTimer?.cancel();
     _pulseTapTimer?.cancel();
@@ -143,14 +150,88 @@ class _IslandScreenState extends State<IslandScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (islandLifecycleSilencesAudio(state)) {
+      _restoreSystemUi();
       unawaited(_silenceForBackground());
       return;
     }
     if (_sessionHalted) return;
+    _syncSystemUi();
     unawaited(_restoreIslandOnForeground());
   }
 
+  Future<void> _wireAudioFocus() async {
+    try {
+      final session = await AudioSession.instance;
+      _audioInterruptSub = session.interruptionEventStream.listen((event) {
+        if (!aegisAudioFocusInterruptionSilencesPlayback(began: event.begin)) {
+          return;
+        }
+        _restoreSystemUi();
+        unawaited(_silenceForBackground());
+      });
+      _noisySub = session.becomingNoisyEventStream.listen((_) {
+        if (!aegisBecomingNoisySilencesPlayback()) return;
+        _restoreSystemUi();
+        unawaited(_silenceForBackground());
+      });
+    } catch (e) {
+      debugPrint('Vista audio-focus wiring failed: $e');
+    }
+  }
+
+  void _enterImmersive() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  void _restoreSystemUi() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  }
+
+  bool _isTrueFullscreenLandscape(BuildContext context) {
+    if (!_isLandscape) return false;
+    try {
+      final view = View.of(context);
+      final display = view.display;
+      final viewArea = view.physicalSize.width * view.physicalSize.height;
+      final displayArea = display.size.width * display.size.height;
+      if (displayArea <= 0) return true;
+      return (viewArea / displayArea) >= 0.88;
+    } catch (_) {
+      return _isLandscape;
+    }
+  }
+
+  void _syncSystemUi() {
+    if (!mounted) return;
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (lifecycle != null && islandLifecycleSilencesAudio(lifecycle)) {
+      _restoreSystemUi();
+      return;
+    }
+    if (_isTrueFullscreenLandscape(context)) {
+      _enterImmersive();
+    } else {
+      _restoreSystemUi();
+    }
+  }
+
   Future<void> _silenceForBackground() async {
+    _kineticGeneration += 1;
+    final key = _activeExerciseKey;
+    final wasRunning = _isExecutingSequence || _expandedFieldId != null;
+    if (mounted) {
+      setState(() {
+        _isExecutingSequence = false;
+        _currentRep = 0;
+        _kineticView = _KineticView.menu;
+        _activeExerciseKey = null;
+        _pulsePhase = _PulsePhase.none;
+        _expandedFieldId = null;
+      });
+    }
+    if (wasRunning && key != null) {
+      unawaited(_logKineticUse(key, 'Aborted'));
+    }
     await _stopVistaAudio();
     try {
       await _missionControlPlayer.stop();
@@ -167,21 +248,6 @@ class _IslandScreenState extends State<IslandScreen>
     _stopIsometricRamp();
     _stopPulseTapLoop();
     _stopPulseVisualPulse();
-    if (!mounted) return;
-    if (_isExecutingSequence) {
-      _kineticGeneration += 1;
-      final key = _activeExerciseKey;
-      setState(() {
-        _isExecutingSequence = false;
-        _currentRep = 0;
-        _kineticView = _KineticView.active;
-        _activeExerciseKey = null;
-        _pulsePhase = _PulsePhase.none;
-      });
-      if (key != null) {
-        unawaited(_logKineticUse(key, 'Aborted'));
-      }
-    }
   }
 
   Future<void> _restoreIslandOnForeground() async {
@@ -202,12 +268,14 @@ class _IslandScreenState extends State<IslandScreen>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _syncOrientationFromMediaQuery();
+    _syncSystemUi();
   }
 
   @override
   void didChangeMetrics() {
     if (!mounted) return;
     _syncOrientationFromMediaQuery();
+    _syncSystemUi();
   }
 
   void _syncOrientationFromMediaQuery() {
@@ -249,6 +317,7 @@ class _IslandScreenState extends State<IslandScreen>
       }
     }
     setState(() => _isLandscape = isLandscape);
+    _syncSystemUi();
   }
 
   double getNeonSize(BuildContext context) {
@@ -879,6 +948,9 @@ class _IslandScreenState extends State<IslandScreen>
     } finally {
       if (gen == _kineticGeneration) {
         await _haltFieldHaptics(exerciseKey);
+        if (mounted) {
+          setState(() => _expandedFieldId = null);
+        }
       }
     }
   }
@@ -1551,18 +1623,8 @@ class _IslandScreenState extends State<IslandScreen>
       children: [
         _buildOverrideControl(),
         const SizedBox(height: 16),
-        GridView.count(
-          crossAxisCount: 2,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-          childAspectRatio: 0.82,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          children: cards.map((card) => _buildKineticCard(card)).toList(),
-        ),
-        const SizedBox(height: 20),
         const Text(
-          'FIELD',
+          'ON-DEVICE',
           textAlign: TextAlign.left,
           style: TextStyle(
             color: Colors.white70,
@@ -1574,7 +1636,38 @@ class _IslandScreenState extends State<IslandScreen>
         ),
         const SizedBox(height: 4),
         const Text(
-          'Phone on the thigh. Read the card. Hands off the wheel.',
+          'Four core sequences. Voice on the phone.',
+          style: TextStyle(
+            color: Colors.white38,
+            fontSize: 11,
+            fontFamily: 'RobotoMono',
+          ),
+        ),
+        const SizedBox(height: 8),
+        GridView.count(
+          crossAxisCount: 2,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+          childAspectRatio: 0.82,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          children: cards.map((card) => _buildKineticCard(card)).toList(),
+        ),
+        const SizedBox(height: 20),
+        const Text(
+          'HANDS-FREE / TRANSIT',
+          textAlign: TextAlign.left,
+          style: TextStyle(
+            color: Colors.white70,
+            fontSize: 11,
+            letterSpacing: 1.6,
+            fontWeight: FontWeight.w600,
+            fontFamily: 'RobotoMono',
+          ),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Phone on the thigh. Card is the drill. Hands stay off the device.',
           style: TextStyle(
             color: Colors.white38,
             fontSize: 11,

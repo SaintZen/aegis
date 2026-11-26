@@ -65,6 +65,14 @@ class InstrumentTourCopy {
           'The durable record. Monospaced. The imagination cannot rewrite it.',
     ),
     InstrumentTourStation(
+      id: 'pdf_log',
+      name: 'THE LOG',
+      body:
+          'Hollow pulses drop unarguable local timestamps. They roll into a '
+          'contemporaneous personal log. Multi-page. A thirty-day window for '
+          'physician or HR review. The imagination cannot rewrite the stamp.',
+    ),
+    InstrumentTourStation(
       id: 'four_gates',
       name: 'FOUR GATES',
       body:
