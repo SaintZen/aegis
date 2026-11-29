@@ -1,3 +1,12 @@
+# Release signing for Play / durable sideload.
+# Sideload APKs are debug-signed until this file exists as
+# android/key.properties (gitignored) next to a .jks you keep.
+#
+# Switching from the debug key to a real keystore later forces
+# uninstall on the phone. That wipes Hollow, Vault, and Ledger.
+# Generate the keystore once before logging months of history.
+# Do not commit key.properties or the .jks.
+
 storePassword=YOUR_STORE_PASSWORD
 keyPassword=YOUR_KEY_PASSWORD
 keyAlias=release_key

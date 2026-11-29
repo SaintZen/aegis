@@ -5,7 +5,6 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:anxiety_anchor/services/clinical_log_service.dart';
 import 'package:anxiety_anchor/services/journal_export_service.dart';
-import 'package:anxiety_anchor/services/pdf_temp.dart';
 import 'package:anxiety_anchor/models/journal_entry.dart';
 
 class PDFPreviewScreen extends StatefulWidget {
@@ -313,7 +312,8 @@ class _PDFPreviewScreenState extends State<PDFPreviewScreen> {
         text: 'My Protocol Report',
       );
     } finally {
-      await purgePrivatePdf(file);
+      // Leave the cache file until sweepStaleAegisExportPdfs on next
+      // launch. Deleting here races Gmail / Files still reading the URI.
       if (mounted) {
         setState(() => _isGenerating = false);
       }

@@ -26,6 +26,7 @@ import 'package:anxiety_anchor/screens/kinetic_armory_screen.dart';
 import 'package:anxiety_anchor/screens/kinetic_action_screen.dart';
 import 'package:anxiety_anchor/screens/safety_gate_screen.dart';
 import 'package:anxiety_anchor/services/calibration_service.dart';
+import 'package:anxiety_anchor/services/pdf_temp.dart';
 import 'package:anxiety_anchor/screens/instrument_tour_screen.dart';
 import 'package:anxiety_anchor/screens/system_initialization_screen.dart';
 import 'package:anxiety_anchor/screens/personal_audio_library_screen.dart';
@@ -52,6 +53,7 @@ import 'package:anxiety_anchor/models/exercise.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await CalibrationService.preload();
+  unawaited(sweepStaleAegisExportPdfs());
   runApp(const AnxietyAnchorApp());
 }
 
