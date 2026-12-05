@@ -7,10 +7,10 @@ import 'package:anxiety_anchor/widgets/emergency_crisis_sheet.dart';
 /// When [embedded] is true, only the scroll body is returned (no Scaffold) for
 /// use inside [BridgeMaintenanceLedgerScreen].
 const String kAegisCalibrationDisclaimer =
-    'Aegis is a grounding tool for stress management and '
+    'Aegis is a structured circuit breaker for personal grounding and '
     'entertainment purposes. It is not a medical device. It does not '
     'provide diagnosis, treatment, or medical advice. If you are in '
-    'crisis, please contact professional emergency services immediately.';
+    'crisis, contact professional or emergency services immediately.';
 
 class CalibrationScreen extends StatefulWidget {
   const CalibrationScreen({super.key, this.embedded = false});

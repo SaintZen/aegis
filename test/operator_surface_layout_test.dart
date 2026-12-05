@@ -42,7 +42,7 @@ void main() {
     expect(find.text('EXTERNAL LINKS'), findsOneWidget);
     expect(find.text('REFUSAL SCRIPTS'), findsWidgets);
 
-    await tester.tap(find.text('HR / Insurance / Work templates'));
+    await tester.tap(find.text('Work and time-out templates'));
     await tester.pumpAndSettle();
 
     final refusal = tester.getRect(find.text('REFUSAL SCRIPTS').last);

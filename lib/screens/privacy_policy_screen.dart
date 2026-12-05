@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:anxiety_anchor/data/public_surface_copy.dart';
+
 /// Operator-facing privacy summary — replace with counsel-approved policy if required.
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -42,6 +44,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
             Text('OVERVIEW', style: _headingStyle),
             SizedBox(height: 8),
             Text(
+              PublicSurfaceCopy.instrumentFrame,
+              style: _bodyStyle,
+            ),
+            SizedBox(height: 12),
+            Text(
               'This application is designed to keep operational and personal data on your device by default. '
               'Review each section below for how information may be stored, exported, or shared when you choose.',
               style: _bodyStyle,
@@ -54,12 +61,21 @@ class PrivacyPolicyScreen extends StatelessWidget {
               'storage (e.g. shared preferences, files). They are not uploaded to our servers by the app itself.',
               style: _bodyStyle,
             ),
+            SizedBox(height: 12),
+            Text(
+              PublicSurfaceCopy.vaultRetention,
+              style: _bodyStyle,
+            ),
             SizedBox(height: 20),
             Text('EXPORTS & SHARING', style: _headingStyle),
             SizedBox(height: 8),
             Text(
-              'When you print, export PDFs, share files, or open external links, data leaves the app under your '
-              'control. You decide what to send and to whom.',
+              PublicSurfaceCopy.exportHandoff,
+              style: _bodyStyle,
+            ),
+            SizedBox(height: 8),
+            Text(
+              'When you print, export PDFs, share files, or open external links, you decide what to send and to whom.',
               style: _bodyStyle,
             ),
             SizedBox(height: 20),
@@ -67,7 +83,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
             SizedBox(height: 8),
             Text(
               'Opening websites or crisis hotlines uses your system browser or dialer. Those services have their '
-              'own privacy practices. The app does not embed third-party analytics in this build unless you add them.',
+              'own privacy practices. The system may use the network when the operator opens a link or shares a file. '
+              'The app does not embed third-party analytics or an advertising identifier in this build.',
               style: _bodyStyle,
             ),
             SizedBox(height: 20),

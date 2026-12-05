@@ -183,7 +183,7 @@ class _NotTodayScreenState extends State<NotTodayScreen> {
             _buildBoundaryTocRow(
               context,
               title: 'REFUSAL SCRIPTS',
-              subtitle: 'HR / Insurance / Work templates',
+              subtitle: 'Work and time-out templates',
               onTap: () => _scrollTo(_fullScriptsKey),
             ),
             const SizedBox(height: 12),
@@ -363,7 +363,8 @@ class _NotTodayScreenState extends State<NotTodayScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Tap a script to open deployment sheet (inject names, copy, send).',
+            'Tap a script to open deployment sheet (inject names, copy, send). '
+            'Templates only. Not legal advice.',
             style: TextStyle(
               color: Colors.white.withOpacity(0.7),
               fontSize: 12,

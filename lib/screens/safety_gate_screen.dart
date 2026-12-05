@@ -7,8 +7,8 @@ import 'package:anxiety_anchor/widgets/emergency_crisis_sheet.dart';
 /// First-time entry gate with operational disclaimer and sensory cautions.
 /// Persists acceptance via shared_preferences.
 const String kAegisOperationalDisclaimer =
-    'Aegis is for entertainment and personal grounding '
-    'only. It is not a medical device and not a substitute for '
+    'Aegis is a structured circuit breaker for entertainment and personal '
+    'grounding only. It is not a medical device and not a substitute for '
     'a doctor or professional care. It does not provide '
     'diagnosis, treatment, or medical advice. If you are in '
     'crisis, contact professional or emergency services immediately.';

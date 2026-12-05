@@ -37,4 +37,29 @@ void main() {
     expect(legend, contains('Vigilance'));
     expect(legend, contains('Unknown'));
   });
+
+  test('release manifest does not request Advertising ID', () {
+    final manifest =
+        File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('com.google.android.gms.permission.AD_ID'));
+    expect(manifest, contains('tools:node="remove"'));
+    expect(
+      manifest.contains('android.permission.INTERNET'),
+      isFalse,
+      reason: 'Release manifest must not declare INTERNET; debug/profile may.',
+    );
+  });
+
+  test('lockfile has no ad or analytics SDKs', () {
+    final lock = File('pubspec.lock').readAsStringSync().toLowerCase();
+    for (final banned in [
+      'google_mobile_ads',
+      'firebase_analytics',
+      'firebase_crashlytics',
+      'facebook_app_events',
+      'advertising_id',
+    ]) {
+      expect(lock.contains(banned), isFalse, reason: banned);
+    }
+  });
 }
