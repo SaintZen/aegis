@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -298,8 +300,9 @@ class _PDFPreviewScreenState extends State<PDFPreviewScreen> {
 
   Future<void> _handleExport(BuildContext context) async {
     setState(() => _isGenerating = true);
+    File? file;
     try {
-      final file = await JournalExportService.exportToDoctor(
+      file = await JournalExportService.exportToDoctor(
         widget.entries,
         patientNote: _notesController.text,
       );
@@ -309,6 +312,8 @@ class _PDFPreviewScreenState extends State<PDFPreviewScreen> {
         text: 'My Protocol Report',
       );
     } finally {
+      // Leave the cache file until sweepStaleAegisExportPdfs on next
+      // launch. Deleting here races Gmail / Files still reading the URI.
       if (mounted) {
         setState(() => _isGenerating = false);
       }

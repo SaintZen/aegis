@@ -1,22 +1,19 @@
 import 'dart:io';
 
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'package:anxiety_anchor/services/pdf_temp.dart';
 import 'package:anxiety_anchor/services/usage_log_service.dart';
 
 class IntelExportService {
   static Future<File?> exportIntel() async {
     final entries = await UsageLogService.getEntries();
     final pdfBytes = await _buildPdf(entries);
-    final directory = await getTemporaryDirectory();
     final fileName =
         'Tactical_NeuroStability_Log_${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf';
-    final file = File('${directory.path}/$fileName');
-    await file.writeAsBytes(pdfBytes, flush: true);
-    return file;
+    return writeAegisExportPdf(bytes: pdfBytes, fileName: fileName);
   }
 
   static Future<List<int>> _buildPdf(List<UsageLogEntry> entries) async {

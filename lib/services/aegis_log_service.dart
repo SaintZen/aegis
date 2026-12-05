@@ -8,19 +8,34 @@ class AegisLogService {
 
   /// Ledger-native row: TYPE, TIMESTAMP (ISO8601), CONTENT only.
   /// [content] is stored exactly as provided—no filler.
+  /// Optional [hollowState] is a classifier label, never a redaction.
   static Future<void> logLedgerEntry({
     required String type,
     required String content,
+    String? hollowState,
   }) async {
     final entry = <String, dynamic>{
       'type': type,
       'timestamp': DateTime.now().toIso8601String(),
       'content': content,
+      if (hollowState != null && hollowState.isNotEmpty) 'hollowState': hollowState,
     };
     final file = await _logFile();
     final existing = await _readEntries(file);
     existing.add(entry);
     await file.writeAsString(jsonEncode(existing));
+  }
+
+  /// Hollow deposit with the five-state classifier for the personal log.
+  static Future<void> logHollowEntry({
+    required String content,
+    required String state,
+  }) {
+    return logLedgerEntry(
+      type: 'Hollow / 7th Sense Input',
+      content: content,
+      hollowState: state,
+    );
   }
 
   /// Logs an audit entry (tool/session shape). [signalInput] stored exactly as provided.
@@ -73,6 +88,7 @@ class AegisLogService {
   static String toolNameFromLedgerType(String type) {
     final l = type.toLowerCase();
     if (l.contains('void')) return 'The Void';
+    if (l.contains('scram')) return 'SCRAM';
     if (l.contains('hollow')) return 'The Hollow';
     if (l.contains('frost') ||
         l.contains('ice') ||
@@ -82,6 +98,7 @@ class AegisLogService {
     if (l.contains('vault') || l.contains('4/8')) {
       return 'The Vault';
     }
+    if (l.contains('kinetic')) return 'Kinetic';
     return type;
   }
 }
@@ -93,6 +110,7 @@ class AegisLogEntry {
     required this.timestamp,
     this.signalInput,
     this.ledgerType,
+    this.hollowState,
   });
 
   final String toolName;
@@ -101,6 +119,8 @@ class AegisLogEntry {
   final String? signalInput;
   /// Ledger TYPE (JSON `type`, or legacy `tag`).
   final String? ledgerType;
+  /// Hollow five-state classifier. Absent on non-Hollow rows.
+  final String? hollowState;
 
   static AegisLogEntry? fromJson(Map<String, dynamic> json) {
     final timestampRaw = json['timestamp'];
@@ -114,6 +134,10 @@ class AegisLogEntry {
     final ledgerType = type ?? tag;
 
     final tool = json['toolName'];
+    final hollowRaw = json['hollowState'];
+    final hollowState = hollowRaw is String && hollowRaw.isNotEmpty
+        ? hollowRaw
+        : null;
 
     // LEDGER_ENTRY: type + timestamp + content (no toolName)
     if (tool == null && type != null) {
@@ -124,6 +148,7 @@ class AegisLogEntry {
         timestamp: ts,
         signalInput: content is String ? content : null,
         ledgerType: type,
+        hollowState: hollowState,
       );
     }
 
@@ -138,6 +163,7 @@ class AegisLogEntry {
       timestamp: ts,
       signalInput: signal is String ? signal : null,
       ledgerType: ledgerType,
+      hollowState: hollowState,
     );
   }
 

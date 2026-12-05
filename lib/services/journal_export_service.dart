@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -13,6 +12,7 @@ import 'package:anxiety_anchor/models/journal_entry.dart';
 import 'package:anxiety_anchor/services/advocacy_log_service.dart';
 import 'package:anxiety_anchor/services/calibration_service.dart';
 import 'package:anxiety_anchor/services/clinical_log_service.dart';
+import 'package:anxiety_anchor/services/pdf_temp.dart';
 
 class JournalExportService {
   static Future<File?> exportToDoctor(
@@ -25,11 +25,9 @@ class JournalExportService {
     }
 
     final pdfBytes = await _buildPdfBytes(entries, patientNote: patientNote);
-    final directory = await getTemporaryDirectory();
     final fileName =
         'Xanadu_Summary_${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf';
-    final file = File('${directory.path}/$fileName');
-    await file.writeAsBytes(pdfBytes, flush: true);
+    final file = await writeAegisExportPdf(bytes: pdfBytes, fileName: fileName);
 
     if (showPrintPreview) {
       await Printing.layoutPdf(

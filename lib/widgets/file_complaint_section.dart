@@ -1,10 +1,8 @@
-import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:anxiety_anchor/services/pdf_temp.dart';
 import 'package:anxiety_anchor/widgets/contact_row.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -141,13 +139,16 @@ Signature / date: _______________
         ),
       );
       final bytes = await doc.save();
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/aegis_complaint_template.pdf');
-      await file.writeAsBytes(bytes);
-      if (!mounted) return;
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        subject: 'Aegis complaint template',
+      await withPrivatePdfTemp(
+        bytes: bytes,
+        fileName: 'aegis_complaint_template.pdf',
+        use: (file) async {
+          if (!mounted) return;
+          await Share.shareXFiles(
+            [XFile(file.path)],
+            subject: 'Aegis complaint template',
+          );
+        },
       );
     } catch (e) {
       if (!mounted) return;
@@ -251,12 +252,12 @@ Signature / date: _______________
           const SizedBox(height: 8),
           const ContactRow(
             title: 'Zwischenzug Corestone LLC',
-            subtitle: 'Operational architecture & support',
+            subtitle: 'Operational architecture',
             mailto: null,
           ),
           const ContactRow(
             title: 'zwischenzug.admin@proton.me',
-            subtitle: 'Direct contact for assistance',
+            subtitle: 'Direct contact',
             mailto: 'zwischenzug.admin@proton.me',
           ),
         ],

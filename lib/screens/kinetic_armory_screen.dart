@@ -90,7 +90,6 @@ class _KineticArmoryScreenState extends State<KineticArmoryScreen> {
       [XFile(file.path)],
       text: 'Tactical Neuro-Stability Log',
     );
-    await file.delete();
   }
 
   @override
