@@ -43,6 +43,7 @@ import 'package:anxiety_anchor/screens/vault_lock_screen.dart';
 import 'package:anxiety_anchor/screens/wall_pushes_screen.dart';
 import 'package:anxiety_anchor/screens/worry_vault_screen.dart';
 import 'package:anxiety_anchor/screens/wormhole_screen.dart';
+import 'package:anxiety_anchor/widgets/pendulum_mark.dart';
 import 'package:anxiety_anchor/lifelines/not_today_screen.dart';
 import 'package:anxiety_anchor/models/exercise.dart';
 
@@ -382,17 +383,36 @@ class _AegisHudHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Icon(Icons.shield_outlined, size: 18, color: accent),
+        PendulumMark(size: 18, color: accent),
         const SizedBox(width: 8),
-        Text(
-          'AEGIS',
-          style: TextStyle(
-            color: textColor,
-            fontSize: 12,
-            letterSpacing: 2,
-            fontWeight: FontWeight.w900,
-            fontFamily: 'Roboto',
-          ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'PENDULUM',
+              style: TextStyle(
+                color: textColor,
+                fontSize: 12,
+                letterSpacing: 2,
+                fontWeight: FontWeight.w900,
+                fontFamily: 'Roboto',
+                height: 1.0,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              'powered by Aegis',
+              style: TextStyle(
+                color: textColor.withValues(alpha: 0.75),
+                fontSize: 9,
+                letterSpacing: 0.4,
+                fontWeight: FontWeight.w500,
+                fontFamily: 'RobotoMono',
+                height: 1.0,
+              ),
+            ),
+          ],
         ),
       ],
     );

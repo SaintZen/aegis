@@ -1,6 +1,6 @@
-# Aegis
+# Pendulum
 
-Industrial Somatic Stabilization Instrument.
+Powered by Aegis. Industrial somatic stabilization instrument.
 
 ## Getting Started
 
