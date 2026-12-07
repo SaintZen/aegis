@@ -375,15 +375,15 @@ class _AegisHudHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(this.context);
-    final accent = theme.colorScheme.primary;
     final textColor = theme.colorScheme.primary == const Color(0xFF94A3B8)
         ? const Color(0xFF94A3B8)
         : Colors.white70;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        PendulumMark(size: 18, color: accent),
+        const PendulumMark(size: 36),
         const SizedBox(width: 8),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,

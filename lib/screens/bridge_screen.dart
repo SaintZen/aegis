@@ -150,9 +150,9 @@ class _BridgeScreenState extends State<BridgeScreen>
                                 ),
                                 Semantics(
                                   button: true,
-                                  label: 'Scram',
+                                  label: PendulumMark.title,
                                   hint:
-                                      'Hold 1.25 seconds. Drops into the Void.',
+                                      'Scram. Hold 1.25 seconds. Drops into the Void.',
                                   child: Listener(
                                     key: _scramKey,
                                     behavior: HitTestBehavior.opaque,
@@ -160,63 +160,39 @@ class _BridgeScreenState extends State<BridgeScreen>
                                     onPointerMove: _onScramPointerMove,
                                     onPointerUp: _onScramPointerUp,
                                     onPointerCancel: _onScramPointerUp,
-                                    child: Container(
-                                      width: anchorSize,
-                                      height: anchorSize,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white
-                                            .withValues(alpha: 0.03),
-                                        borderRadius: BorderRadius.circular(8),
-                                        border:
-                                            Border.all(color: Colors.white12),
-                                      ),
-                                      child: Center(
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            PendulumMark(
-                                              size: anchorSize * 0.46,
-                                              color: Colors.white,
-                                            ),
-                                            const SizedBox(height: 8),
-                                            Container(
-                                              height: 1,
-                                              width: anchorSize * 0.55,
-                                              color: Colors.white
-                                                  .withValues(alpha: 0.11),
-                                            ),
-                                            const SizedBox(height: 8),
-                                            const FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Text(
-                                                'SCRAM',
-                                                style: TextStyle(
-                                                  color: Color(0xFFFFA500),
-                                                  fontFamily: 'RobotoMono',
-                                                  letterSpacing: 2.0,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Text(
-                                                'HOLD 1.25s',
-                                                style: TextStyle(
-                                                  color: Colors.white
-                                                      .withValues(alpha: 0.6),
-                                                  fontFamily: 'RobotoMono',
-                                                  fontSize: 11,
-                                                  letterSpacing: 1.2,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          child: PendulumMark(
+                                            size: anchorSize,
+                                          ),
                                         ),
-                                      ),
+                                        const SizedBox(height: 8),
+                                        const Text(
+                                          'ETERNAL DANCE',
+                                          style: TextStyle(
+                                            color: Color(0xFFFFA500),
+                                            fontFamily: 'RobotoMono',
+                                            fontSize: 12,
+                                            letterSpacing: 2.0,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          'SCRAM · HOLD 1.25s',
+                                          style: TextStyle(
+                                            color: Colors.white
+                                                .withValues(alpha: 0.6),
+                                            fontFamily: 'RobotoMono',
+                                            fontSize: 11,
+                                            letterSpacing: 1.2,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ),

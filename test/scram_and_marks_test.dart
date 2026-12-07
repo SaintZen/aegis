@@ -24,7 +24,8 @@ void main() {
       },
     );
 
-    expect(find.text('SCRAM'), findsOneWidget);
+    expect(find.text('ETERNAL DANCE'), findsOneWidget);
+    expect(find.text('SCRAM · HOLD 1.25s'), findsOneWidget);
     expect(find.byType(PendulumMark), findsOneWidget);
     expect(find.byIcon(Icons.anchor), findsNothing);
 
@@ -54,12 +55,14 @@ void main() {
       },
     );
 
-    final gesture = await tester.startGesture(tester.getCenter(find.text('SCRAM')));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byType(PendulumMark)),
+    );
     await tester.pump(const Duration(milliseconds: 600));
     await gesture.up();
     await tester.pump(const Duration(milliseconds: 900));
     expect(find.text('WORMHOLE'), findsNothing);
-    expect(find.text('SCRAM'), findsOneWidget);
+    expect(find.text('ETERNAL DANCE'), findsOneWidget);
   });
 
   testWidgets('Hollow idle mark is a ring, not the Anchor', (tester) async {

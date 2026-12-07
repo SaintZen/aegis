@@ -80,7 +80,12 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/app_symbol.png"
-  adaptive_icon_foreground: "assets/images/app_symbol.png"
-  adaptive_icon_background: "#003366"
+  image_path: "assets/images/eternal_dance_pendulum.png"
+  adaptive_icon_foreground: "assets/images/eternal_dance_pendulum.png"
+  adaptive_icon_background: "#000000"
+  web:
+    generate: true
+    image_path: "assets/images/eternal_dance_pendulum.png"
+    background_color: "#000000"
+    theme_color: "#000000"
 
