@@ -9,7 +9,6 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import 'package:anxiety_anchor/models/advocacy_log_entry.dart';
-import 'package:anxiety_anchor/widgets/pendulum_mark.dart';
 import 'package:anxiety_anchor/models/journal_entry.dart';
 import 'package:anxiety_anchor/services/advocacy_log_service.dart';
 import 'package:anxiety_anchor/services/calibration_service.dart';
@@ -66,7 +65,7 @@ class JournalExportService {
         'Note: Insurance laws vary by state. Consult your State Insurance '
         'Commissioner for local statutory requirements.';
     final doc = pw.Document();
-    final logoBytes = await rootBundle.load(PendulumMark.assetPath);
+    final logoBytes = await rootBundle.load('assets/images/app_symbol.png');
     final logo = pw.MemoryImage(logoBytes.buffer.asUint8List());
     final dateFormatter = DateFormat('MMM dd, yyyy - hh:mm a');
 

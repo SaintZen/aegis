@@ -356,7 +356,7 @@ class _BridgeScreenState extends State<BridgeScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 20, bottom: 4),
                           child: Text(
-                            'PENDULUM v1.0 — powered by Aegis',
+                            'AEGIS v1.0 — Operator Console',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.38),

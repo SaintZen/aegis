@@ -1,11 +1,11 @@
 {
-    "name": "Pendulum",
-    "short_name": "Pendulum",
+    "name": "Aegis",
+    "short_name": "Aegis",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#000000",
     "theme_color": "#001220",
-    "description": "Pendulum — powered by Aegis.",
+    "description": "Aegis — Industrial Somatic Stabilization Instrument.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
