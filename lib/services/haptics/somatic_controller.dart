@@ -146,7 +146,7 @@ class SomaticController {
     final offMs = (18 - (10 * normalized)).round().clamp(6, 18);
     final volume = 0.3 + (0.7 * normalized);
     await _frictionPlayer.setVolume(volume);
-    if (await Vibration.hasAmplitudeControl() ?? false) {
+    if (await Vibration.hasAmplitudeControl()) {
       Vibration.vibrate(
         pattern: [0, onMs, offMs],
         intensities: [intensity.clamp(1, 255), 0, intensity.clamp(1, 255)],
@@ -259,7 +259,7 @@ class SomaticController {
       final intensity = (active.startIntensity +
               (active.endIntensity - active.startIntensity) * progress) *
           255;
-      if (await Vibration.hasAmplitudeControl() ?? false) {
+      if (await Vibration.hasAmplitudeControl()) {
         Vibration.vibrate(
           duration: 150,
           amplitude: intensity.round().clamp(1, 255),

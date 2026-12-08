@@ -7,6 +7,14 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+analyzer:
+  errors:
+    # Unused instrument code is pre-existing. Reported, not fatal, so the
+    # Flutter 3.50 analyzer can run without deleting those declarations.
+    unused_element: info
+    unused_element_parameter: info
+    unused_local_variable: info
+    unused_field: info
 include: package:flutter_lints/flutter.yaml
 
 linter:

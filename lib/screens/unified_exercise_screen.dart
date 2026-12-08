@@ -34,7 +34,7 @@ class _UnifiedExerciseScreenState extends State<UnifiedExerciseScreen> {
   }
 
   Future<void> _checkVibrationPermission() async {
-    if (await Vibration.hasVibrator() ?? false) {
+    if (await Vibration.hasVibrator()) {
       setState(() {
         _hasVibrationPermission = true;
       });

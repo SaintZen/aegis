@@ -59,7 +59,7 @@ class _SystemInitializationScreenState extends State<SystemInitializationScreen>
   }
 
   void _startCalibrationHum() async {
-    final hasVibrator = await Vibration.hasVibrator() ?? false;
+    final hasVibrator = await Vibration.hasVibrator();
     if (!hasVibrator) return;
     Vibration.vibrate(
       pattern: const [0, 12, 13],
