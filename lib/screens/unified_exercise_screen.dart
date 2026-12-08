@@ -192,7 +192,7 @@ class _UnifiedExerciseScreenState extends State<UnifiedExerciseScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.volume_up, color: Colors.amber),
                           SizedBox(width: 8),
