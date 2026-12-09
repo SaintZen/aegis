@@ -800,7 +800,7 @@ class _IslandScreenState extends State<IslandScreen>
             _buildKineticSubViewRow(),
             const SizedBox(height: 16),
             const Text(
-              'Move with the rhythm. Feel the anchor in your body.',
+              'Move with the rhythm. Stay with the contact.',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white70, fontSize: 16),
             ),
@@ -1282,9 +1282,9 @@ class _IslandScreenState extends State<IslandScreen>
 
   Future<void> _startIsometricRamp(Duration duration) async {
     _stopIsometricRamp();
-    final hasVibrator = await Vibration.hasVibrator() ?? false;
+    final hasVibrator = await Vibration.hasVibrator();
     if (!hasVibrator) return;
-    final hasAmplitude = await Vibration.hasAmplitudeControl() ?? false;
+    final hasAmplitude = await Vibration.hasAmplitudeControl();
     final totalMs = duration.inMilliseconds;
     const stepMs = 150;
     final steps = (totalMs / stepMs).ceil().clamp(1, 200);

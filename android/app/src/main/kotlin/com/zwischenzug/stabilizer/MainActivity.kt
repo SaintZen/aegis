@@ -1,4 +1,4 @@
-package com.zwischenzug.aegis
+package com.zwischenzug.stabilizer
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

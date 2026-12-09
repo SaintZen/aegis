@@ -676,7 +676,7 @@ class _WorryVaultScreenState extends State<WorryVaultScreen>
           side: const BorderSide(color: Colors.white30),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         ),
-        child: const Column(
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(

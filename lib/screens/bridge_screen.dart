@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:anxiety_anchor/screens/bridge_maintenance_ledger_screen.dart';
+import 'package:anxiety_anchor/screens/scram_drop_screen.dart';
 import 'package:anxiety_anchor/services/pdf_generator_service.dart';
 import 'package:anxiety_anchor/services/pending_retest_store.dart';
 import 'package:anxiety_anchor/services/telemetry.dart';
-import 'package:anxiety_anchor/widgets/branded_anchor.dart';
+import 'package:anxiety_anchor/widgets/pendulum_mark.dart';
 
 /// Same accent as [BridgeMaintenanceLedgerScreen] / maintenance control.
 const Color _kBridgeOrange = Color(0xFFFF8C00);
@@ -38,7 +39,10 @@ class _BridgeScreenState extends State<BridgeScreen>
   Timer? _anchorHapticTimer;
   Timer? _killSwitchTimer;
   bool _anchorPressed = false;
+  bool _scramLatched = false;
+  int? _scramPointer;
   int _hapticStep = 0;
+  final GlobalKey _scramKey = GlobalKey();
 
   /// Latest known count of pending re-tests whose dueAt has passed.
   /// Refreshed on initState, on app resume, and after returning from
@@ -145,68 +149,51 @@ class _BridgeScreenState extends State<BridgeScreen>
                                     ),
                                   ),
                                 ),
-                                GestureDetector(
-                                  onTapDown: (_) => _onAnchorPointerDown(),
-                                  onTapUp: (_) => _onAnchorPointerRelease(),
-                                  onTapCancel: _onAnchorPointerRelease,
-                                  onLongPressStart: (_) =>
-                                      _triggerKillSwitch(),
-                                  child: Container(
-                                    width: anchorSize,
-                                    height: anchorSize,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white
-                                          .withValues(alpha: 0.03),
-                                      borderRadius: BorderRadius.circular(8),
-                                      border:
-                                          Border.all(color: Colors.white12),
-                                    ),
-                                    child: Center(
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          BrandedAnchor(
-                                            size: anchorSize * 0.74,
-                                            color: Colors.white,
+                                Semantics(
+                                  button: true,
+                                  label: PendulumMark.title,
+                                  hint:
+                                      'Scram. Hold 1.25 seconds. Drops into the Void.',
+                                  child: Listener(
+                                    key: _scramKey,
+                                    behavior: HitTestBehavior.opaque,
+                                    onPointerDown: _onScramPointerDown,
+                                    onPointerMove: _onScramPointerMove,
+                                    onPointerUp: _onScramPointerUp,
+                                    onPointerCancel: _onScramPointerUp,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          child: PendulumMark(
+                                            size: anchorSize,
                                           ),
-                                          const SizedBox(height: 12),
-                                          Container(
-                                            height: 1,
-                                            width: anchorSize * 0.55,
+                                        ),
+                                        const SizedBox(height: 8),
+                                        const Text(
+                                          'ETERNAL DANCE',
+                                          style: TextStyle(
+                                            color: Color(0xFFFFA500),
+                                            fontFamily: 'RobotoMono',
+                                            fontSize: 12,
+                                            letterSpacing: 2.0,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          'SCRAM · HOLD 1.25s',
+                                          style: TextStyle(
                                             color: Colors.white
-                                                .withValues(alpha: 0.11),
+                                                .withValues(alpha: 0.6),
+                                            fontFamily: 'RobotoMono',
+                                            fontSize: 11,
+                                            letterSpacing: 1.2,
                                           ),
-                                          const SizedBox(height: 8),
-                                          const FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            child: Text(
-                                              'CHECKPOINT SAVED',
-                                              style: TextStyle(
-                                                color: Color(0xFFFFA500),
-                                                fontFamily: 'RobotoMono',
-                                                letterSpacing: 2.0,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            child: Text(
-                                              'Continue from here',
-                                              style: TextStyle(
-                                                color: Colors.white
-                                                    .withValues(alpha: 0.6),
-                                                fontFamily: 'RobotoMono',
-                                                fontSize: 11,
-                                                letterSpacing: 1.2,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ),
@@ -316,7 +303,7 @@ class _BridgeScreenState extends State<BridgeScreen>
                                 const SizedBox(height: 4),
                                 _buildBridgeOutlet(
                                   label: 'DICTIONARY',
-                                  semanticsHint: 'Opens AEGIS definitions',
+                                  semanticsHint: 'Opens definitions',
                                   onTap: () => Navigator.pushNamed(
                                     context,
                                     '/resources',
@@ -370,7 +357,7 @@ class _BridgeScreenState extends State<BridgeScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 20, bottom: 4),
                           child: Text(
-                            'AEGIS v1.0 — Operator Console',
+                            'PENDULUM: STABILIZING TOOL',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.38),
@@ -393,7 +380,35 @@ class _BridgeScreenState extends State<BridgeScreen>
     );
   }
 
+  /// Scram is a raw pointer hold, not a tap/long-press pair.
+  ///
+  /// The previous GestureDetector registered both `onTapDown` and
+  /// `onLongPressStart`. Those recognizers share an arena: a small
+  /// drift, or the tap recognizer winning, calls `onTapCancel`, which
+  /// cancelled the 1.25s timer before Scram could fire. A [Listener]
+  /// does not enter that arena. The hold is the spec duration.
+  void _onScramPointerDown(PointerDownEvent event) {
+    _scramPointer = event.pointer;
+    _onAnchorPointerDown();
+  }
+
+  void _onScramPointerMove(PointerMoveEvent event) {
+    if (_scramPointer != event.pointer || !_anchorPressed) return;
+    final box = _scramKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    final local = box.globalToLocal(event.position);
+    if (!box.size.contains(local)) {
+      _onAnchorPointerRelease();
+    }
+  }
+
+  void _onScramPointerUp(PointerEvent event) {
+    if (_scramPointer != null && event.pointer != _scramPointer) return;
+    _onAnchorPointerRelease();
+  }
+
   void _onAnchorPointerDown() {
+    _scramLatched = false;
     _anchorPressed = true;
     _hapticStep = 0;
     _anchorHapticTimer?.cancel();
@@ -402,7 +417,7 @@ class _BridgeScreenState extends State<BridgeScreen>
     _runAnchorCompressionPulse(220);
 
     _killSwitchTimer = Timer(const Duration(milliseconds: 1250), () {
-      if (_anchorPressed) {
+      if (_anchorPressed && mounted) {
         _triggerKillSwitch();
       }
     });
@@ -427,13 +442,26 @@ class _BridgeScreenState extends State<BridgeScreen>
 
   void _onAnchorPointerRelease() {
     _anchorPressed = false;
+    _scramPointer = null;
     _anchorHapticTimer?.cancel();
     _killSwitchTimer?.cancel();
   }
 
   void _triggerKillSwitch() {
+    if (_scramLatched) return;
+    _scramLatched = true;
     _onAnchorPointerRelease();
-    Navigator.pushNamed(context, '/wormhole');
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: true,
+        transitionDuration: const Duration(milliseconds: 180),
+        reverseTransitionDuration: const Duration(milliseconds: 180),
+        pageBuilder: (_, __, ___) => const ScramDropScreen(),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+      ),
+    );
   }
 
   /// Outlet row: dark fill, orange border/text — matches maintenance / ledger accent.

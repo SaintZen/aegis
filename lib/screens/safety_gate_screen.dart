@@ -88,7 +88,7 @@ class _SafetyGateScreenState extends State<SafetyGateScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'AnxietyAnchor is for entertainment and personal grounding '
+                        'Pendulum: Stabilizing Tool is for entertainment and personal grounding '
                         'only. It is not a medical device and not a substitute for '
                         'a doctor or professional care. It does not provide '
                         'diagnosis, treatment, or medical advice. If you are in '

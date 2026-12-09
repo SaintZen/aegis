@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:anxiety_anchor/models/vault_model.dart';
 
 class VaultService {
-  static const String _storageKey = 'aegis_vault_data';
+  static const String _storageKey = 'pendulum_vault_data';
 
   Future<void> saveEntry(VaultEntry entry) async {
     final prefs = await SharedPreferences.getInstance();

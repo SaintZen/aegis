@@ -44,7 +44,7 @@ class AffirmationsTab extends StatelessWidget {
             onTap: () {
               Clipboard.setData(ClipboardData(text: item['text']!));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Anchor copied to clipboard.')),
+                const SnackBar(content: Text('Line copied to clipboard.')),
               );
             },
           ),

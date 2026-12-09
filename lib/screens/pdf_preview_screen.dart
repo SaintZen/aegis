@@ -329,7 +329,7 @@ class _PDFPreviewScreenState extends State<PDFPreviewScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Text(
-        "INSIGHT: You found the most relief during '$weatherLabel' weather using the $bestTool anchor. Consider prioritizing this tool during high-load events.",
+        "INSIGHT: The strongest shift during '$weatherLabel' weather came from $bestTool. Prioritize that tool during high-load events.",
         style: const TextStyle(
           color: Color(0xFF738678),
           fontStyle: FontStyle.italic,

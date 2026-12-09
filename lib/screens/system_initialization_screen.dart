@@ -17,7 +17,7 @@ class SystemInitializationScreen extends StatefulWidget {
 
 class _SystemInitializationScreenState extends State<SystemInitializationScreen> {
   static const String _introText =
-      'Aegis System online. Calibrating somatic sensors. Stay grounded.';
+      'Pendulum: Stabilizing Tool. Online. Calibrating somatic sensors. Stay grounded.';
 
   final AudioPlayer _player = AudioPlayer();
   Timer? _hapticTimer;
@@ -59,7 +59,7 @@ class _SystemInitializationScreenState extends State<SystemInitializationScreen>
   }
 
   void _startCalibrationHum() async {
-    final hasVibrator = await Vibration.hasVibrator() ?? false;
+    final hasVibrator = await Vibration.hasVibrator();
     if (!hasVibrator) return;
     Vibration.vibrate(
       pattern: const [0, 12, 13],
@@ -126,7 +126,7 @@ class _SystemInitializationScreenState extends State<SystemInitializationScreen>
                 const LinearProgressIndicator(color: Colors.white54),
               const Spacer(),
               Text(
-                'I need access to your haptics to anchor your nervous system.',
+                'Haptic access lets the instrument hold a steady pulse.',
                 style: const TextStyle(
                   color: Colors.white60,
                   fontSize: 14,

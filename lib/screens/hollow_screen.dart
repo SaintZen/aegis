@@ -81,7 +81,7 @@ class _HollowScreenState extends State<HollowScreen>
     _ReasonItem(
       id: 'unknown',
       label: 'Unknown',
-      definition: 'Sometimes anxiety appears with no clear cause at all.',
+      definition: 'Sometimes a signal appears with no clear cause at all.',
       mode: _HollowMode.unknown,
     ),
   ];
@@ -288,7 +288,7 @@ class _HollowScreenState extends State<HollowScreen>
       case _HollowMode.vigilance:
         return 'Your body was scanning for danger, even if nothing was wrong.';
       case _HollowMode.unknown:
-        return 'Sometimes anxiety appears with no clear cause at all.';
+        return 'Sometimes a signal appears with no clear cause at all.';
     }
   }
 

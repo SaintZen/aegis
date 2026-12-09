@@ -433,7 +433,7 @@ class _WormholeScreenState extends State<WormholeScreen>
                               KineticVoiceEngine.stopEngineThrum(),
                           onLongPressCancel: () =>
                               KineticVoiceEngine.stopEngineThrum(),
-                          child: const Column(
+                          child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(

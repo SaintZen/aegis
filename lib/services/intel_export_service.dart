@@ -96,7 +96,7 @@ class IntelExportService {
           ),
           pw.SizedBox(height: 24),
           _buildSection(
-            'Section 1: Somatic Anchoring',
+            'Section 1: Somatic Signal',
             'Somatic Intrusion Stabilization',
             'Total time in The Hollow',
             '$hollowMinutes min',
