@@ -800,7 +800,7 @@ class _IslandScreenState extends State<IslandScreen>
             _buildKineticSubViewRow(),
             const SizedBox(height: 16),
             const Text(
-              'Move with the rhythm. Feel the anchor in your body.',
+              'Move with the rhythm. Stay with the contact.',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white70, fontSize: 16),
             ),

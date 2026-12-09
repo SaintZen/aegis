@@ -392,7 +392,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text(
-                  'Pendulum is a grounding tool for stress management and '
+                  'Pendulum: Stabilizing Tool is a grounding tool for stress management and '
                   'entertainment purposes. It is not a medical device. It does not '
                   'provide diagnosis, treatment, or medical advice. If you are in '
                   'crisis, please contact professional emergency services immediately.',

@@ -142,12 +142,12 @@ Signature / date: _______________
       );
       final bytes = await doc.save();
       final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/aegis_complaint_template.pdf');
+      final file = File('${dir.path}/pendulum_complaint_template.pdf');
       await file.writeAsBytes(bytes);
       if (!mounted) return;
       await Share.shareXFiles(
         [XFile(file.path)],
-        subject: 'Aegis complaint template',
+        subject: 'Pendulum complaint template',
       );
     } catch (e) {
       if (!mounted) return;

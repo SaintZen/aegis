@@ -65,7 +65,8 @@ class JournalExportService {
         'Note: Insurance laws vary by state. Consult your State Insurance '
         'Commissioner for local statutory requirements.';
     final doc = pw.Document();
-    final logoBytes = await rootBundle.load('assets/images/app_symbol.png');
+    final logoBytes =
+        await rootBundle.load('assets/images/eternal_dance_pendulum.png');
     final logo = pw.MemoryImage(logoBytes.buffer.asUint8List());
     final dateFormatter = DateFormat('MMM dd, yyyy - hh:mm a');
 
@@ -326,8 +327,8 @@ class JournalExportService {
         : (values.last > values.first ? 'Rising' : 'Declining');
     final peak = values.isEmpty ? 0.0 : values.reduce((a, b) => a > b ? a : b);
     return 'Weekly trend: $trend | Avg intensity: ${average.toStringAsFixed(1)} | Peak: ${peak.toStringAsFixed(1)}\n'
-        'Objective Evidence: This chart shows that anxiety passes over time. '
-        'Insights can surface patterns you might miss while overwhelmed, and the PDF helps show active participation in recovery.';
+        'Objective Evidence: This chart shows that the spike passes over time. '
+        'The record keeps the pattern.';
   }
 
   static double _averageFromValues(List<double> values) {

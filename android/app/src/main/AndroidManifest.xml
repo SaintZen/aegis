@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <application
-        android:label="Pendulum"
+        android:label="Pendulum: Stabilizing Tool"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity

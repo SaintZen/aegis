@@ -384,14 +384,19 @@ class _AegisHudHeader extends StatelessWidget {
       children: [
         const PendulumMark(size: 18),
         const SizedBox(width: 8),
-        Text(
-          'PENDULUM',
-          style: TextStyle(
-            color: textColor,
-            fontSize: 12,
-            letterSpacing: 2,
-            fontWeight: FontWeight.w900,
-            fontFamily: 'Roboto',
+        Expanded(
+          child: Text(
+            'PENDULUM: STABILIZING TOOL',
+            maxLines: 1,
+            overflow: TextOverflow.fade,
+            softWrap: false,
+            style: TextStyle(
+              color: textColor,
+              fontSize: 11,
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.w900,
+              fontFamily: 'RobotoMono',
+            ),
           ),
         ),
       ],

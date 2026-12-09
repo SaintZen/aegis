@@ -88,30 +88,30 @@ class _AffirmationsLibraryScreenState extends State<AffirmationsLibraryScreen>
       category: 'Strength',
       audioPath: 'assets/audio/vo_strength_05.mp3',
     ),
-    // Anxiety
+    // Signal
     Affirmation(
-      text: 'This feeling is temporary, and it will pass.',
-      category: 'Anxiety',
+      text: 'This spike is temporary, and it will pass.',
+      category: 'Signal',
       audioPath: 'assets/audio/vo_anxiety_01.mp3',
     ),
     Affirmation(
-      text: 'I am safe in this moment, right here, right now.',
-      category: 'Anxiety',
+      text: 'This moment is the only coordinate that is live.',
+      category: 'Signal',
       audioPath: 'assets/audio/vo_anxiety_02.mp3',
     ),
     Affirmation(
-      text: 'Anxiety is a feeling, not a fact.',
-      category: 'Anxiety',
+      text: 'This spike is a signal, not a verdict.',
+      category: 'Signal',
       audioPath: 'assets/audio/vo_anxiety_03.mp3',
     ),
     Affirmation(
-      text: 'I can observe my anxiety without being controlled by it.',
-      category: 'Anxiety',
+      text: 'I can watch this signal without being run by it.',
+      category: 'Signal',
       audioPath: 'assets/audio/vo_anxiety_04.mp3',
     ),
     Affirmation(
-      text: 'I have tools to help myself feel calmer.',
-      category: 'Anxiety',
+      text: 'The instrument is here for this moment.',
+      category: 'Signal',
       audioPath: 'assets/audio/vo_anxiety_05.mp3',
     ),
     // Growth

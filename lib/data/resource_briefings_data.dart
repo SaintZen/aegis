@@ -86,7 +86,7 @@ final List<ResourceBriefing> resourceBriefings = [
       const ResourceArticle(
         title: 'The Signal Processing Model',
         body:
-            'The premise: Anxiety may reflect a misfiring of the '
+            'The premise: A signal may reflect a misfiring of the '
             'signal-to-receptor pathway—not a shortage of chemicals. The brain '
             'sends messages that can get amplified or distorted before they '
             'reach their target.',
