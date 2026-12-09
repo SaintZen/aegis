@@ -103,13 +103,13 @@ abstract class AppLocalizations {
   /// Intro copy above the Shield directory list
   ///
   /// In en, this message translates to:
-  /// **'External routing channels. Aegis does not operate medical, legal, or clinical services.'**
+  /// **'External routing channels. Pendulum does not operate medical, legal, or clinical services.'**
   String get support_resources_intro;
 
   /// Bold red emergency instruction before hotline categories
   ///
   /// In en, this message translates to:
-  /// **'If someone is in immediate danger, contact emergency services. Aegis cannot respond to emergencies.'**
+  /// **'If someone is in immediate danger, contact emergency services. Pendulum cannot respond to emergencies.'**
   String get support_emergency_line;
 
   /// Footer link to terms screen

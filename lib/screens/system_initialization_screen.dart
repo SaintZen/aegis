@@ -17,7 +17,7 @@ class SystemInitializationScreen extends StatefulWidget {
 
 class _SystemInitializationScreenState extends State<SystemInitializationScreen> {
   static const String _introText =
-      'Aegis System online. Calibrating somatic sensors. Stay grounded.';
+      'Pendulum online. Calibrating somatic sensors. Stay grounded.';
 
   final AudioPlayer _player = AudioPlayer();
   Timer? _hapticTimer;

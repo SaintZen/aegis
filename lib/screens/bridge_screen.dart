@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:anxiety_anchor/screens/bridge_maintenance_ledger_screen.dart';
+import 'package:anxiety_anchor/screens/scram_drop_screen.dart';
 import 'package:anxiety_anchor/services/pdf_generator_service.dart';
 import 'package:anxiety_anchor/services/pending_retest_store.dart';
 import 'package:anxiety_anchor/services/telemetry.dart';
@@ -302,7 +303,7 @@ class _BridgeScreenState extends State<BridgeScreen>
                                 const SizedBox(height: 4),
                                 _buildBridgeOutlet(
                                   label: 'DICTIONARY',
-                                  semanticsHint: 'Opens AEGIS definitions',
+                                  semanticsHint: 'Opens definitions',
                                   onTap: () => Navigator.pushNamed(
                                     context,
                                     '/resources',
@@ -356,7 +357,7 @@ class _BridgeScreenState extends State<BridgeScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 20, bottom: 4),
                           child: Text(
-                            'AEGIS v1.0 — Operator Console',
+                            'PENDULUM v1.0 — Operator Console',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.38),
@@ -450,7 +451,17 @@ class _BridgeScreenState extends State<BridgeScreen>
     if (_scramLatched) return;
     _scramLatched = true;
     _onAnchorPointerRelease();
-    Navigator.pushNamed(context, '/wormhole');
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: true,
+        transitionDuration: const Duration(milliseconds: 180),
+        reverseTransitionDuration: const Duration(milliseconds: 180),
+        pageBuilder: (_, __, ___) => const ScramDropScreen(),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+      ),
+    );
   }
 
   /// Outlet row: dark fill, orange border/text — matches maintenance / ledger accent.

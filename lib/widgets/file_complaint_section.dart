@@ -44,7 +44,7 @@ class _FileComplaintSectionState extends State<FileComplaintSection> {
       'https://ocrportal.hhs.gov/ocr/smartscreen/main.jsf';
 
   static const String _aegisComplaintTemplate = '''
-AEGIS — REGULATORY COMPLAINT (STRUCTURE)
+PENDULUM — REGULATORY COMPLAINT (STRUCTURE)
 
 Use neutral, dated entries. Attach copies; keep originals.
 
@@ -112,7 +112,7 @@ Signature / date: _______________
           margin: const pw.EdgeInsets.all(40),
           build: (context) => [
             pw.Text(
-              'AEGIS — COMPLAINT TEMPLATE',
+              'PENDULUM — COMPLAINT TEMPLATE',
               style: pw.TextStyle(
                 fontSize: 14,
                 fontWeight: pw.FontWeight.bold,
@@ -121,7 +121,7 @@ Signature / date: _______________
             ),
             pw.SizedBox(height: 8),
             pw.Text(
-              'Aegis-formatted structure for regulatory filings.',
+              'Pendulum-formatted structure for regulatory filings.',
               style: pw.TextStyle(
                 fontSize: 9,
                 font: pw.Font.courier(),
@@ -361,7 +361,7 @@ class SupportingMaterialsWidget extends StatelessWidget {
       children: [
         _complaintActionRow(
           title: 'Download Complaint Template',
-          subtext: 'Aegis-formatted structure',
+          subtext: 'Pendulum-formatted structure',
           onTap: () => onDownloadTemplate(),
         ),
         _complaintActionRow(

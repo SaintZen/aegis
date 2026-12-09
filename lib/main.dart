@@ -45,6 +45,7 @@ import 'package:anxiety_anchor/screens/worry_vault_screen.dart';
 import 'package:anxiety_anchor/screens/wormhole_screen.dart';
 import 'package:anxiety_anchor/lifelines/not_today_screen.dart';
 import 'package:anxiety_anchor/models/exercise.dart';
+import 'package:anxiety_anchor/widgets/pendulum_mark.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -374,7 +375,6 @@ class _AegisHudHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(this.context);
-    final accent = theme.colorScheme.primary;
     final textColor = theme.colorScheme.primary == const Color(0xFF94A3B8)
         ? const Color(0xFF94A3B8)
         : Colors.white70;
@@ -382,10 +382,10 @@ class _AegisHudHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Icon(Icons.shield_outlined, size: 18, color: accent),
+        const PendulumMark(size: 18),
         const SizedBox(width: 8),
         Text(
-          'AEGIS',
+          'PENDULUM',
           style: TextStyle(
             color: textColor,
             fontSize: 12,
