@@ -92,27 +92,27 @@ class _AffirmationsLibraryScreenState extends State<AffirmationsLibraryScreen>
     Affirmation(
       text: 'This spike is temporary, and it will pass.',
       category: 'Signal',
-      audioPath: 'assets/audio/vo_anxiety_01.mp3',
+      audioPath: 'assets/audio/vo_signal_01.mp3',
     ),
     Affirmation(
       text: 'This moment is the only coordinate that is live.',
       category: 'Signal',
-      audioPath: 'assets/audio/vo_anxiety_02.mp3',
+      audioPath: 'assets/audio/vo_signal_02.mp3',
     ),
     Affirmation(
       text: 'This spike is a signal, not a verdict.',
       category: 'Signal',
-      audioPath: 'assets/audio/vo_anxiety_03.mp3',
+      audioPath: 'assets/audio/vo_signal_03.mp3',
     ),
     Affirmation(
       text: 'I can watch this signal without being run by it.',
       category: 'Signal',
-      audioPath: 'assets/audio/vo_anxiety_04.mp3',
+      audioPath: 'assets/audio/vo_signal_04.mp3',
     ),
     Affirmation(
       text: 'The instrument is here for this moment.',
       category: 'Signal',
-      audioPath: 'assets/audio/vo_anxiety_05.mp3',
+      audioPath: 'assets/audio/vo_signal_05.mp3',
     ),
     // Growth
     Affirmation(

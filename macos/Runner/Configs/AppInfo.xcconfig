@@ -8,7 +8,7 @@
 PRODUCT_NAME = Pendulum
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.zwischenzug.aegis
+PRODUCT_BUNDLE_IDENTIFIER = com.zwischenzug.stabilizer
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Zwischenzug. All rights reserved.

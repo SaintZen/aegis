@@ -1,6 +1,6 @@
-# Aegis
+# Pendulum: Stabilizing Tool
 
-Industrial Somatic Stabilization Instrument.
+A local stabilizing instrument for adults.
 
 ## Getting Started
 
