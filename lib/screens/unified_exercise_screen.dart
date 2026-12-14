@@ -34,7 +34,7 @@ class _UnifiedExerciseScreenState extends State<UnifiedExerciseScreen> {
   }
 
   Future<void> _checkVibrationPermission() async {
-    if (await Vibration.hasVibrator() ?? false) {
+    if (await Vibration.hasVibrator()) {
       setState(() {
         _hasVibrationPermission = true;
       });
@@ -192,7 +192,7 @@ class _UnifiedExerciseScreenState extends State<UnifiedExerciseScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.volume_up, color: Colors.amber),
                           SizedBox(width: 8),

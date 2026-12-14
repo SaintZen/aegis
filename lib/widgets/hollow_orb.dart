@@ -6,6 +6,7 @@ import 'package:vibration/vibration.dart';
 
 import 'package:anxiety_anchor/services/calibration_service.dart';
 import 'package:anxiety_anchor/services/usage_log_service.dart';
+import 'package:anxiety_anchor/widgets/hollow_mark.dart';
 
 /// THE HOLLOW — Right node in Grounding Lab.
 /// Mirrors The Void: large orb with matte steel/obsidian gradient (Anchor aesthetic).
@@ -236,10 +237,9 @@ class _HollowOrbState extends State<HollowOrb>
                               fontWeight: FontWeight.w600,
                             ),
                           )
-                        : Icon(
-                            Icons.anchor,
-                            color: _steelIcon,
+                        : const HollowMark(
                             size: 40,
+                            color: _steelIcon,
                           ),
                   ),
                 ),

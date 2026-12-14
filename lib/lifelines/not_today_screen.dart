@@ -205,16 +205,19 @@ class _NotTodayScreenState extends State<NotTodayScreen> {
           ),
           const SizedBox(height: 12),
           ...LifelineRegistry.externalLinks.map(
-            (entry) => ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(entry.icon, color: Colors.white70),
-              title: Text(entry.label, style: const TextStyle(color: Colors.white)),
-              subtitle: Text(
-                entry.subtitle,
-                style: const TextStyle(color: Colors.white60),
+            (entry) => Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(entry.icon, color: Colors.white70),
+                title: Text(entry.label, style: const TextStyle(color: Colors.white)),
+                subtitle: Text(
+                  entry.subtitle,
+                  style: const TextStyle(color: Colors.white60),
+                ),
+                trailing: const Icon(Icons.open_in_new, color: Colors.white38),
+                onTap: () => _launchExternal(Uri.parse(entry.uri)),
               ),
-              trailing: const Icon(Icons.open_in_new, color: Colors.white38),
-              onTap: () => _launchExternal(Uri.parse(entry.uri)),
             ),
           ),
         ],
@@ -363,14 +366,17 @@ class _NotTodayScreenState extends State<NotTodayScreen> {
   }
 
   Widget _buildScriptTile(BuildContext context, String text) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(
-        text,
-        style: const TextStyle(color: Colors.white70, fontSize: 14),
+    return Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(
+          text,
+          style: const TextStyle(color: Colors.white70, fontSize: 14),
+        ),
+        trailing: const Icon(Icons.open_in_new, color: Colors.orangeAccent, size: 18),
+        onTap: () => NotTodaySheet.show(context, scriptTemplate: text),
       ),
-      trailing: const Icon(Icons.open_in_new, color: Colors.orangeAccent, size: 18),
-      onTap: () => NotTodaySheet.show(context, scriptTemplate: text),
     );
   }
 }

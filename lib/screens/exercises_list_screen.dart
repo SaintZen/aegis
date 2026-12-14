@@ -8,7 +8,7 @@ class ExercisesListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Anxiety Exercises'),
+        title: const Text('Stabilization Exercises'),
         backgroundColor: Colors.black,
       ),
       backgroundColor: Colors.grey[900],

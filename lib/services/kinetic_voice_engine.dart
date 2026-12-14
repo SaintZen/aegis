@@ -176,7 +176,7 @@ class KineticVoiceEngine {
     } catch (e) {
       debugPrint('Engine thrum play failed: $e');
     }
-    if (await Vibration.hasVibrator() ?? false) {
+    if (await Vibration.hasVibrator()) {
       Vibration.vibrate(
         pattern: const [0, 120, 80, 120],
         intensities: const [255, 0, 255, 0],
@@ -242,7 +242,7 @@ class KineticVoiceEngine {
 
   static Future<void> triggerTripleTap() async {
     if (!await _hasVibration()) return;
-    if (await Vibration.hasAmplitudeControl() ?? false) {
+    if (await Vibration.hasAmplitudeControl()) {
       Vibration.vibrate(
         pattern: const [
           0,
@@ -283,7 +283,7 @@ class KineticVoiceEngine {
     _pulseActive = true;
     Vibration.cancel();
     final clamped = intensity.clamp(1, 255);
-    if (await Vibration.hasAmplitudeControl() ?? false) {
+    if (await Vibration.hasAmplitudeControl()) {
       Vibration.vibrate(
         pattern: [0, onMs, offMs],
         intensities: [clamped, 0, clamped],
@@ -298,7 +298,7 @@ class KineticVoiceEngine {
   }
 
   static Future<bool> _hasVibration() async {
-    return await Vibration.hasVibrator() ?? false;
+    return await Vibration.hasVibrator();
   }
 
   static String _resolveAssetPath(String assetPath) {

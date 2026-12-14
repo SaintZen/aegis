@@ -17,7 +17,7 @@ class ResourcesScreen extends StatelessWidget {
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: AppBar(
         title: const Text(
-          'AEGIS DEFINITIONS',
+          'DEFINITIONS',
           style: TextStyle(
             fontFamily: 'RobotoMono',
             letterSpacing: 2.0,

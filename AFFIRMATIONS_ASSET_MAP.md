@@ -14,11 +14,11 @@
 | [Strength 3] | `vo_strength_03.mp3` | "I have the capacity to handle whatever comes my way." |
 | [Strength 4] | `vo_strength_04.mp3` | "Challenges help me grow and become more resilient." |
 | [Strength 5] | `vo_strength_05.mp3` | "I can get through this moment, one breath at a time." |
-| [Anxiety 1] | `vo_anxiety_01.mp3` | "This feeling is temporary, and it will pass." |
-| [Anxiety 2] | `vo_anxiety_02.mp3` | "I am safe in this moment, right here, right now." |
-| [Anxiety 3] | `vo_anxiety_03.mp3` | "Anxiety is a feeling, not a fact." |
-| [Anxiety 4] | `vo_anxiety_04.mp3` | "I can observe my anxiety without being controlled by it." |
-| [Anxiety 5] | `vo_anxiety_05.mp3` | "I have tools to help myself feel calmer." |
+| [Anxiety 1] | `vo_signal_01.mp3` | "This feeling is temporary, and it will pass." |
+| [Anxiety 2] | `vo_signal_02.mp3` | "I am safe in this moment, right here, right now." |
+| [Anxiety 3] | `vo_signal_03.mp3` | "Anxiety is a feeling, not a fact." |
+| [Anxiety 4] | `vo_signal_04.mp3` | "I can observe my anxiety without being controlled by it." |
+| [Anxiety 5] | `vo_signal_05.mp3` | "I have tools to help myself feel calmer." |
 | [Growth 1] | `vo_growth_01.mp3` | "I am making progress, even when it doesn't feel like it." |
 | [Growth 2] | `vo_growth_02.mp3` | "Every small step forward is meaningful." |
 | [Growth 3] | `vo_growth_03.mp3` | "I am learning and growing every day." |

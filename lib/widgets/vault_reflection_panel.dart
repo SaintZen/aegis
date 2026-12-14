@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:anxiety_anchor/services/aegis_log_service.dart';
 
 /// 4/8 REFLECTION — Aegis panel: ledger field, COMMIT (writes audit row), DISCARD (local clear).
-/// Ledger TYPE written to `aegis_log.json`; included in Technical Audit PDF when committed.
+/// Ledger TYPE written to `pendulum_log.json`; included in Technical Audit PDF when committed.
 const Color _aegisOrange = Color(0xFFFF8C00);
 
 class VaultReflectionPanel extends StatefulWidget {

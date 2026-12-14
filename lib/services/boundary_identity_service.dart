@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class BoundaryIdentityService {
   BoundaryIdentityService._();
 
-  static const String _key = 'aegis_boundary_display_name';
+  static const String _key = 'pendulum_boundary_display_name';
 
   static Future<String> getDisplayName() async {
     final prefs = await SharedPreferences.getInstance();

@@ -110,8 +110,8 @@ class _AnxietyLabScreenState extends State<AnxietyLabScreen>
 
   Future<void> _ensureScanCapabilities() async {
     if (_scanCapabilitiesChecked) return;
-    _scanHasVibrator = await Vibration.hasVibrator() ?? false;
-    _scanHasAmplitude = await Vibration.hasAmplitudeControl() ?? false;
+    _scanHasVibrator = await Vibration.hasVibrator();
+    _scanHasAmplitude = await Vibration.hasAmplitudeControl();
     _scanCapabilitiesChecked = true;
   }
 

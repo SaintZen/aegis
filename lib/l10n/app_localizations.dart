@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -103,13 +100,13 @@ abstract class AppLocalizations {
   /// Intro copy above the Shield directory list
   ///
   /// In en, this message translates to:
-  /// **'External routing channels. Aegis does not operate medical, legal, or clinical services.'**
+  /// **'External routing channels. Pendulum does not operate medical, legal, or clinical services.'**
   String get support_resources_intro;
 
   /// Bold red emergency instruction before hotline categories
   ///
   /// In en, this message translates to:
-  /// **'If someone is in immediate danger, contact emergency services. Aegis cannot respond to emergencies.'**
+  /// **'If someone is in immediate danger, contact emergency services. Pendulum cannot respond to emergencies.'**
   String get support_emergency_line;
 
   /// Footer link to terms screen

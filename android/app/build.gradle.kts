@@ -23,7 +23,7 @@ val keystoreProperties = Properties().apply {
 val hasReleaseKeystore = keystoreProperties.isNotEmpty()
 
 android {
-    namespace = "com.zwischenzug.aegis"
+    namespace = "com.zwischenzug.stabilizer"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -32,15 +32,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
-        // Locked permanent applicationId — see operator decision log.
-        // Changing this after Play Store publication requires creating a
-        // brand-new app listing. Do not edit without explicit operator approval.
-        applicationId = "com.zwischenzug.aegis"
+        // Chosen before the first Play upload. This id locks on that upload.
+        // It is neutral on purpose and does not contain the product name.
+        applicationId = "com.zwischenzug.stabilizer"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -70,6 +65,12 @@ android {
                 signingConfigs.getByName("debug")
             }
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

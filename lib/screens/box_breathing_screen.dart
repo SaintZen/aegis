@@ -271,7 +271,7 @@ class _BoxBreathingScreenState extends State<BoxBreathingScreen>
                   topRight: Radius.circular(20),
                 ),
               ),
-              child: const Column(
+              child: Column(
                 children: [
                   Text(
                     'Box breathing activates your parasympathetic nervous system, helping you feel calm and in control. Follow the visual guide and count.',

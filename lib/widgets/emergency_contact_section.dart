@@ -75,7 +75,7 @@ class _EmergencyContactSectionState extends State<EmergencyContactSection> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const Row(
+            Row(
               children: [
                 Icon(Icons.phone_in_talk, color: Colors.blueGrey),
                 SizedBox(width: 10),

@@ -33,7 +33,7 @@ class PDFExportService {
     final pdfBytes = await _buildPdf(entries, reportId: reportId);
     final directory = await getTemporaryDirectory();
     final fileName =
-        'AEGIS_Audit_${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf';
+        'Pendulum_Audit_${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf';
     final file = File('${directory.path}/$fileName');
     await file.writeAsBytes(pdfBytes, flush: true);
 
@@ -159,7 +159,7 @@ class PDFExportService {
         color: PdfColors.white,
       ),
       child: pw.Text(
-        'INTERNAL DOCUMENT: AEGIS STABILITY AUDIT REPORT  ID: $reportId  SYSTEM STATUS: ACTIVE',
+        'INTERNAL DOCUMENT: PENDULUM STABILITY AUDIT REPORT  ID: $reportId  SYSTEM STATUS: ACTIVE',
         style: pw.TextStyle(
           fontSize: 10,
           fontWeight: pw.FontWeight.bold,

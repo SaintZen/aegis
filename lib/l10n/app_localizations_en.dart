@@ -13,11 +13,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get support_resources_intro =>
-      'External routing channels. Aegis does not operate medical, legal, or clinical services.';
+      'External routing channels. Pendulum does not operate medical, legal, or clinical services.';
 
   @override
   String get support_emergency_line =>
-      'If someone is in immediate danger, contact emergency services. Aegis cannot respond to emergencies.';
+      'If someone is in immediate danger, contact emergency services. Pendulum cannot respond to emergencies.';
 
   @override
   String get terms_of_use_label => 'Terms of Use';

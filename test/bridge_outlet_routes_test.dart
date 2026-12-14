@@ -140,7 +140,7 @@ void main() {
           '/resources': (_) => const ResourcesScreen(),
         },
       );
-      expect(find.text('AEGIS DEFINITIONS'), findsOneWidget);
+      expect(find.text('DEFINITIONS'), findsOneWidget);
     });
 
     testWidgets('/advocacy', (tester) async {
@@ -161,7 +161,7 @@ void main() {
         tester,
         home: const ResourcesScreen(),
       );
-      expect(find.text('AEGIS DEFINITIONS'), findsOneWidget);
+      expect(find.text('DEFINITIONS'), findsOneWidget);
     });
   });
 }

@@ -25,7 +25,7 @@ class TacticalBriefing {
       title: 'The Auditory Anchor (ASMR & Resonance)',
       mechanism: 'Auditory Brainstem Response (ABR)',
       tacticalNugget:
-          'High-arousal anxiety makes you hypersensitive to high-pitched, '
+          'A high-arousal state makes you hypersensitive to high-pitched, '
           "'staccato' sounds (scanning for threats). Our ASMR layers use "
           'Low-Frequency Resonance to stimulate the Vagus Nerve. This '
           "signals the body to initiate a 'Biological Brake,' manually "

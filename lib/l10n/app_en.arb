@@ -4,11 +4,11 @@
   "@support_resources_header": {
     "description": "Title for the Shield directory block (external routing index)"
   },
-  "support_resources_intro": "External routing channels. Aegis does not operate medical, legal, or clinical services.",
+  "support_resources_intro": "External routing channels. Pendulum does not operate medical, legal, or clinical services.",
   "@support_resources_intro": {
     "description": "Intro copy above the Shield directory list"
   },
-  "support_emergency_line": "If someone is in immediate danger, contact emergency services. Aegis cannot respond to emergencies.",
+  "support_emergency_line": "If someone is in immediate danger, contact emergency services. Pendulum cannot respond to emergencies.",
   "@support_emergency_line": {
     "description": "Bold red emergency instruction before hotline categories"
   },

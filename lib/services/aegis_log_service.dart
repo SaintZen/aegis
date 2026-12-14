@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
 class AegisLogService {
-  static const _fileName = 'aegis_log.json';
+  static const _fileName = 'pendulum_log.json';
 
   /// Ledger-native row: TYPE, TIMESTAMP (ISO8601), CONTENT only.
   /// [content] is stored exactly as provided—no filler.

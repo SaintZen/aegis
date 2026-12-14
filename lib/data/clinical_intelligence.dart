@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:anxiety_anchor/models/resource_article.dart';
 import 'package:anxiety_anchor/models/resource_briefing.dart';
 
-/// Foundation content: The Hardware, The Ghost Signal, The Aegis.
+/// Foundation content: The Hardware, The Ghost Signal, The Protocol.
 /// User-manual tone: System Calibration and Signal Management.
 class ClinicalIntelligence {
   ClinicalIntelligence._();
@@ -23,7 +23,7 @@ class ClinicalIntelligence {
   );
 
   static const _section03 = ResourceArticle(
-    title: '03: The Aegis → [The Protocol]',
+    title: '03: The Protocol',
     body:
         'Intervention Protocols. Direct sensory overrides for specific autonomic '
         'states.\n\n'

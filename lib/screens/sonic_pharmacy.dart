@@ -106,7 +106,7 @@ class _SonicPharmacyScreenState extends State<SonicPharmacyScreen> {
     PharmacySound(
       name: 'Single Chime',
       asset: 'Single_Chime.aac',
-      subtext: 'Brief tonal anchor',
+      subtext: 'Brief tonal mark',
     ),
   ];
 
