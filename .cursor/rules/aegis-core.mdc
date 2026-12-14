@@ -27,9 +27,9 @@ Aegis is an Industrial Somatic Stabilization Instrument.
 - **Typography:** Strictly monospaced (Courier / Roboto Mono).
 
 ## 4. THE KILL SWITCH (PRIORITY 0)
-- **Trigger:** 1.25s Long Press on Monolith Anchor.
-- **Action:** Universal interrupt. Immediate drop into Void.
-- **Sequence:** Lockout -> Navy Fade -> Shredding -> Snap -> Return to Bridge.
+- **Trigger:** 1.25s Long Press on the Eternal Dance plate.
+- **Action:** Universal interrupt. Thirty seconds of empty black. No countdown. No skip.
+- **Sequence:** Lockout -> Black field -> Purge line -> Snap -> Return to Bridge.
 
 ## 5. GLOSSARY (TECHNICAL DEFINITIONS)
 - **Signal:** A pre-cognitive somatic spike.

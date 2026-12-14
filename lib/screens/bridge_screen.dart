@@ -153,7 +153,7 @@ class _BridgeScreenState extends State<BridgeScreen>
                                   button: true,
                                   label: PendulumMark.title,
                                   hint:
-                                      'Scram. Hold 1.25 seconds. Drops into the Void.',
+                                      'Scram. Hold 1.25 seconds. Thirty seconds of black.',
                                   child: Listener(
                                     key: _scramKey,
                                     behavior: HitTestBehavior.opaque,

@@ -24,6 +24,7 @@ import 'package:anxiety_anchor/screens/kinetic_voice_drills_screen.dart';
 import 'package:anxiety_anchor/screens/kinetic_armory_screen.dart';
 import 'package:anxiety_anchor/screens/kinetic_action_screen.dart';
 import 'package:anxiety_anchor/screens/safety_gate_screen.dart';
+import 'package:anxiety_anchor/screens/scram_drop_screen.dart';
 import 'package:anxiety_anchor/services/calibration_service.dart';
 import 'package:anxiety_anchor/screens/system_initialization_screen.dart';
 import 'package:anxiety_anchor/screens/personal_audio_library_screen.dart';
@@ -83,7 +84,13 @@ class AnxietyAnchorApp extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                           child: Builder(
-                            builder: (ctx) => _AegisHudHeader(context: ctx),
+                            builder: (ctx) => ValueListenableBuilder<bool>(
+                              valueListenable: ScramDropScreen.fieldOpen,
+                              builder: (_, scramOpen, __) {
+                                if (scramOpen) return const SizedBox.shrink();
+                                return _AegisHudHeader(context: ctx);
+                              },
+                            ),
                           ),
                         ),
                       ),

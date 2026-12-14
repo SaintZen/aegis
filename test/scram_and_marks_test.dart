@@ -46,12 +46,21 @@ void main() {
     expect(find.text('WORMHOLE'), findsNothing);
     await gesture.up();
 
-    await tester.pump(const Duration(milliseconds: 2500));
+    expect(
+      find.text('SIGNAL PURGED. INTEGRITY STABILIZED.'),
+      findsNothing,
+    );
+    await tester.pump(const Duration(seconds: 29));
+    expect(
+      find.text('SIGNAL PURGED. INTEGRITY STABILIZED.'),
+      findsNothing,
+    );
+    await tester.pump(const Duration(seconds: 1));
     expect(
       find.text('SIGNAL PURGED. INTEGRITY STABILIZED.'),
       findsOneWidget,
     );
-    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pump(ScramDropScreen.lineDuration);
     await tester.pump();
     expect(find.text('ETERNAL DANCE'), findsOneWidget);
     expect(find.text('HOLLOW'), findsNothing);
