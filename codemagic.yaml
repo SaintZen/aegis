@@ -1,0 +1,31 @@
+# First Codemagic workflow for Pendulum.
+# This compile check does not need an Apple Developer membership.
+# The unsigned .app cannot be installed on an iPhone.
+# Signed TestFlight builds come after the $99 membership and
+# App Store Connect API key are connected.
+
+workflows:
+  pendulum-ios-compile:
+    name: Pendulum iOS compile check
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: 3.50.2
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Generate localization
+        script: flutter gen-l10n
+      - name: Install CocoaPods
+        script: find . -name "Podfile" -execdir pod install \;
+      - name: Build unsigned iOS app
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log
